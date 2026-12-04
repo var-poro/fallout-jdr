@@ -222,6 +222,8 @@ nav button.on{color:var(--g);background:#2a1a07}
     <div class="chips" id="fd2"><button data-fs="12">D12</button><button data-fs="20" class="on">D20</button><button data-fs="100">D100</button></div>
     <div class="g2"><div><label>Nombre de dés</label><input type="number" inputmode="numeric" id="fn" value="1" min="1" max="6"></div><div><label>Modificateur</label><input type="number" inputmode="numeric" id="fm" value="0"></div></div>
     <button id="fgo" class="strike" style="width:100%;flex:none">Lancer</button>
+    <button id="fsk" style="width:100%;margin-top:8px">Secouer pour lancer : désactivé</button>
+    <div class="mu" style="margin-top:6px">Secoue le téléphone, arrête-toi : le dé part. Actif uniquement sur cet onglet.</div>
   </div>
 </section>
 
@@ -441,6 +443,32 @@ function tone(f,t0,dur,type,vol,f2){var c=ac();if(!c)return;var o=c.createOscill
 function sfxReveal(bad){
   if(bad){tone(90,0,0.9,"sawtooth",0.22,40);tone(60,0.05,1,"square",0.1,30);return;}
   tone(1320,0,0.07,"square",0.07);tone(1760,0.09,0.07,"square",0.07);tone(1320,0.18,0.12,"square",0.06);tone(55,0,0.6,"sine",0.2,48);}
+
+var SK={on:false,spikes:0,last:0,lp:null};
+function skLabel(){$("fsk").textContent="Secouer pour lancer : "+(SK.on?"activé":"désactivé");$("fsk").style.color=SK.on?"var(--g)":"";}
+function skMotion(e){
+  if(!SK.on||!$("t5").classList.contains("on")||$("dice").className.indexOf("on")>=0)return;
+  var a=e.accelerationIncludingGravity;if(!a||a.x==null)return;
+  var now=Date.now();
+  if(SK.lp){var d=Math.abs(a.x-SK.lp.x)+Math.abs(a.y-SK.lp.y)+Math.abs(a.z-SK.lp.z);
+    if(d>22){SK.spikes++;SK.last=now;}}
+  SK.lp={x:a.x,y:a.y,z:a.z};
+}
+setInterval(function(){
+  if(!SK.on||SK.spikes<4)return;
+  if(Date.now()-SK.last>650){SK.spikes=0;SK.lp=null;if($("t5").classList.contains("on")&&$("dice").className.indexOf("on")<0){ac();freeRoll();}}
+},120);
+setInterval(function(){if(Date.now()-SK.last>1500)SK.spikes=0;},500);
+window.addEventListener("devicemotion",skMotion);
+try{SK.on=localStorage.getItem("handy-shake")==="1";}catch(e){}
+skLabel();
+$("fsk").addEventListener("click",function(){
+  if(SK.on){SK.on=false;try{localStorage.setItem("handy-shake","0");}catch(e){}skLabel();return;}
+  function ok(){SK.on=true;try{localStorage.setItem("handy-shake","1");}catch(e){}skLabel();}
+  if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==="function"){
+    DeviceMotionEvent.requestPermission().then(function(r){if(r==="granted")ok();else $("fsk").textContent="Accès au mouvement refusé (Réglages Safari)";}).catch(function(){$("fsk").textContent="Capteur indisponible";});
+  }else if(window.DeviceMotionEvent)ok();else $("fsk").textContent="Capteur indisponible";
+});
 </script>
 </body>
 </html>
