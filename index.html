@@ -424,12 +424,12 @@ try{if(navigator.storage&&navigator.storage.persist){navigator.storage.persist()
 try{if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}}catch(e){}
 
 var FS=20;
-function freeRoll(){
+function freeRoll(sh){
   var n=Math.max(1,Math.min(6,parseInt($("fn").value)||1)),m=parseInt($("fm").value)||0,v=[],t=0,i;
   if(FS===100)n=1;
   for(i=0;i<n;i++){v.push(d(FS));t+=v[i];}
   var tot=t+m,txt=n+"D"+FS+(m?(m>0?"+":"")+m:"");
-  if(SK.cup&&n===1&&FS!==100&&D3&&D3.cupFinish){var htm="<b>"+txt+"</b> : <b class='wa'>"+tot+"</b>";SK.cup=false;D3.cupFinish(String(v[0]),function(){D3.cupClose();$("cupw").style.display="none";reveal(FS,tot,htm);});return;}
+  if(sh&&SK.cup&&n===1&&FS!==100&&D3&&D3.cupFinish){var htm="<b>"+txt+"</b> : <b class='wa'>"+tot+"</b>";SK.cup=false;D3.cupFinish(String(v[0]),function(){D3.cupClose();$("cupw").style.display="none";reveal(FS,tot,htm);});return;}
   cupOff();
   roll(FS,tot,"<b>"+txt+"</b> : "+(n>1?v.join(" + ")+(m?(m>0?" + ":" − ")+Math.abs(m):"")+" = ":"")+"<b class='wa'>"+tot+"</b>",v);
 }
@@ -470,12 +470,12 @@ function skMotion(e){
   if(!SK.g)SK.g={x:a.x,y:a.y,z:a.z};
   SK.g.x=SK.g.x*0.9+a.x*0.1;SK.g.y=SK.g.y*0.9+a.y*0.1;SK.g.z=SK.g.z*0.9+a.z*0.1;
   var dx=a.x-SK.g.x,dy=a.y-SK.g.y,dz=a.z-SK.g.z,m=Math.abs(dx)+Math.abs(dy)+Math.abs(dz);
-  if(m>12){SK.spikes++;SK.last=now;if(SK.spikes>=1)cupOn();}
+  if(m>12){SK.spikes++;SK.last=now;if(SK.spikes>=2)cupOn();}
   if(SK.cup){var s=SK.ios?1:-1;D3.cupPush(s*dx*0.09,s*dy*0.09);}
 }
 setInterval(function(){
   if(!SK.on||!SK.cup)return;
-  if(Date.now()-SK.last>650){var enough=SK.spikes>=4;SK.spikes=0;SK.g=null;if(enough&&$("t5").classList.contains("on")){ac();freeRoll();}else{cupOff();show("<span class='mu'>Secoue plus fort</span>");}}
+  if(Date.now()-SK.last>650){var enough=SK.spikes>=4;SK.spikes=0;SK.g=null;if(enough&&$("t5").classList.contains("on")){ac();freeRoll(true);}else{cupOff();show("<span class='mu'>Secoue plus fort</span>");}}
 },120);
 setInterval(function(){if(!SK.cup&&Date.now()-SK.last>1500)SK.spikes=0;},500);
 window.addEventListener("devicemotion",skMotion);
