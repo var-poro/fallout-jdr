@@ -258,7 +258,7 @@ export function cupFinish(labels, cb) {
 export function cupActive() { return !!cup; }
 
 var pl=null;
-export function playHome(canvas, sides, val, done) {
+export function playHome(canvas, sides, val, done, onHit) {
   cupClose();
   ensure(canvas);
   if (pl) { cancelAnimationFrame(pl.raf); scene.remove(pl.root); disposeAll(pl.root); pl = null; }
@@ -285,7 +285,7 @@ export function playHome(canvas, sides, val, done) {
     root.add(dd.grp);
   });
   scene.add(root);
-  var t0 = performance.now(), D = 1700, qs = new Quaternion();
+  var t0 = performance.now(), D = 1700, qs = new Quaternion(), bt = [0.04, 0.17, 0.33, 0.5, 0.7, 0.88], bi = 0;
   pl = { root: root, raf: null };
   function frame(now) {
     var t = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - t, 3);
@@ -295,6 +295,7 @@ export function playHome(canvas, sides, val, done) {
       dd.grp.position.copy(dd.base);
       dd.grp.position.y += Math.abs(Math.sin((t + dd.ph * 0.05) * Math.PI * 3)) * 0.8 * Math.pow(1 - t, 1.5);
     });
+    while (bi < bt.length && t >= bt[bi]) { if (onHit) onHit(1 - bi * 0.15); bi++; }
     renderer.render(scene, camera);
     if (t < 1) pl.raf = requestAnimationFrame(frame);
     else { pl.raf = null; setTimeout(done, 400); }

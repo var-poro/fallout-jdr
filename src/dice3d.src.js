@@ -4,7 +4,7 @@ import DiceBox from "@3d-dice/dice-box-threejs";
 var box=null,busy=null,host=null;
 function init(el){
   if(box)return box.__p;
-  box=new DiceBox("#"+el.id,{assetPath:"assets/",sounds:true,volume:100,shadows:true,theme_customColorset:{name:"nv",foreground:"#fff0b0",background:"#8a5518",outline:"#2a1503",texture:"none",material:"wood"},theme_material:"wood",baseScale:140,light_intensity:1.3,gravity_multiplier:220,strength:2,onRollComplete:function(){}});
+  box=new DiceBox("#"+el.id,{assetPath:"assets/",sounds:true,volume:100,shadows:true,theme_surface:"taverntable",theme_customColorset:{name:"nv",foreground:"#fff0b0",background:"#8a5518",outline:"#2a1503",texture:"none",material:"plastic"},theme_material:"plastic",baseScale:140,light_intensity:1.3,gravity_multiplier:220,strength:2,onRollComplete:function(){}});
   box.__p=box.initialize();return box.__p;
 }
 export function play(el,sides,val,done){
