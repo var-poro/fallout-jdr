@@ -90,6 +90,12 @@ nav button.on{color:var(--g);background:#13261a}
 .ok{color:var(--g)}.ko{color:var(--r)}.wa{color:var(--a)}
 #dice{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:9;pointer-events:none;background:rgba(0,0,0,.45)}
 #dice.on{display:flex}
+#dice{transition:background .4s}#dice.res{background:rgba(0,0,0,.75)}
+#dice.res #gl{opacity:.12;transition:opacity .5s}
+#gn{position:absolute;left:0;right:0;top:50%;text-align:center;font:800 120px/1 Georgia,'Times New Roman',serif;color:#fff3c4;opacity:0;transform:translateY(-50%) scale(.4);pointer-events:none;text-shadow:0 0 8px #ffd35a,0 0 24px #ffb020,0 0 60px #ff8a00,0 0 110px #ff6a00}
+#gn.bad{color:#ffd0d0;text-shadow:0 0 8px #ff5a5a,0 0 24px #e02020,0 0 60px #c01010,0 0 110px #a00000}
+#gn.on{animation:gn 1.5s ease-out forwards}
+@keyframes gn{0%{opacity:0;transform:translateY(-50%) scale(.4);filter:brightness(2.5)}18%{opacity:1;transform:translateY(-50%) scale(1.12);filter:brightness(1.8)}35%{transform:translateY(-50%) scale(1);filter:brightness(1)}85%{opacity:1}100%{opacity:1;transform:translateY(-50%) scale(1)}}
 .die{width:176px;height:176px;display:flex;align-items:center;justify-content:center;animation:tumble .55s linear infinite;filter:drop-shadow(0 0 14px #1f6b3d) drop-shadow(0 10px 12px #000)}
 #gl{display:none;width:100vw;height:70vh;position:relative}#gl canvas{width:100%!important;height:100%!important}
 .die svg{width:100%;height:100%;overflow:visible}
@@ -104,7 +110,7 @@ nav button.on{color:var(--g);background:#13261a}
 </style>
 </head>
 <body>
-<div id="dice"><div id="gl"></div><div class="die" id="dieBox"></div></div>
+<div id="dice"><div id="gl"></div><div id="gn"></div><div class="die" id="dieBox"></div></div>
 <header id="hb"><div class="hp"><button class="red" data-pv="-5">−5</button><button class="red" data-pv="-1">−1</button><div id="hpv" data-tab="t3"><span>PV</span> <b id="hpn">0</b><span> / <i id="hpm" style="font-style:normal"></i></span></div><button data-pv="1">+1</button><button data-pv="5">+5</button></div><div class="bar"><i id="hbar"></i></div><div id="hdy" class="ko" style="font-size:13px;text-align:center"></div></header>
 <div id="roll" aria-live="polite">Touche un nom pour lancer le dé.</div>
 
@@ -334,7 +340,9 @@ function roll(sides,val,html){
     try{
       box.style.display="none";$("gl").style.display="block";el.className="on";
       show("<span class='mu'>Lancer en cours…</span>");
-      D3.play($("gl"),sides,val,function(){rollT=setTimeout(function(){el.className="";show(html);},1000);});
+      D3.play($("gl"),sides,val,function(){
+        var g=$("gn");g.textContent=val;g.className=(sides===100&&val>=96)?"bad":"";void g.offsetWidth;g.className+=" on";el.className="on res";
+        rollT=setTimeout(function(){el.className="";g.className="";$("gl").style.opacity="";show(html);},2000);});
       return;
     }catch(e){D3=null;}
   }
