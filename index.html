@@ -384,7 +384,7 @@ function roll(sides,val,html,vals){
       box.style.display="none";$("gl").style.display="block";el.className="on";
       show("<span class='mu'>Lancer en cours…</span>");
       if((sides===4||sides===100)&&D3.playHome){home();}
-      else{[90,300,520,780,1080,1400].forEach(function(t,i){setTimeout(function(){if($("dice").className==="on")hit(1-i*0.14);},t);});D3.play($("gl"),sides,vals||val,function(ok){
+      else{D3.play($("gl"),sides,vals||val,function(ok){
         if(!live())return;
         if(ok===false&&D3.playHome){home();return;}
         if(ok===false){svg();return;}
@@ -478,7 +478,7 @@ function unl(e){try{e.muted=true;var p=e.play();if(p&&p.then)p.then(function(){e
 function loadSmp(){
   if(!SMP.ld){SMP.ld=true;var i;for(i=1;i<=12;i++)mkEl("assets/sounds/dicehit/dicehit_plastic"+i+".mp3",SMP.els);for(i=1;i<=4;i++)mkEl("assets/sounds/surfaces/surface_wood_table"+i+".mp3",SMP.tab);}
 }
-function gestA(){SMP.gest=true;loadSmp();if(!SMP.ok){SMP.ok=true;SMP.els.concat(SMP.tab).forEach(unl);}}
+function gestA(){SMP.gest=true;loadSmp();try{D3&&D3.unlockLib&&D3.unlockLib();}catch(e){}if(!SMP.ok){SMP.ok=true;SMP.els.concat(SMP.tab).forEach(unl);}}
 ["touchend","click"].forEach(function(t){document.addEventListener(t,gestA,true);});
 function pa(arr,vol){if(!arr.length)return;var free=arr.filter(function(e){return e.paused;}),e=(free.length?free:arr)[Math.floor(Math.random()*(free.length||arr.length))];
   try{e.volume=Math.max(0,Math.min(1,vol));e.currentTime=0;var p=e.play();if(p&&p.catch)p.catch(function(){});}catch(x){}}

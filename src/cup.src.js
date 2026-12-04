@@ -198,7 +198,7 @@ export function cupOpen(canvas, sides, onHit, count) {
     var lx = hw - c.rd, ly = hh - c.rd;
     c.items.forEach(function (it, idx) {
       it.v.y -= 6 * dt * (c.fin ? 1 - c.fin.k : 1);
-      it.v.multiplyScalar(1 - (c.fin ? 3.6 : 0.6) * dt);
+      it.v.multiplyScalar(Math.max(0, 1 - (c.fin ? 9 : 0.6) * dt));
       it.p.addScaledVector(it.v, dt);
       var hit = 0;
       if (it.p.x > lx) { it.p.x = lx; if (it.v.x > 0) { hit = Math.max(hit, it.v.x); it.v.x *= -0.7; } }
@@ -219,8 +219,11 @@ export function cupOpen(canvas, sides, onHit, count) {
         if (c.onHit) c.onHit(Math.min(1, hit / 5));
       }
       if (c.fin) {
-        it.w.multiplyScalar(1 - 4 * dt);
-        it.d.grp.quaternion.slerp(c.fin.q[idx], Math.min(1, c.fin.k * 0.25 + 0.02));
+        if (!it.fq0) { it.fq0 = it.d.grp.quaternion.clone(); it.fax = new Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize(); it.fa = (1 + Math.random()) * Math.PI; }
+        var ee = 1 - Math.pow(1 - fk, 3);
+        q.setFromAxisAngle(it.fax, it.fa * (1 - ee));
+        it.d.grp.quaternion.copy(it.fq0).slerp(c.fin.q[idx], ee).premultiply(q);
+        it.d.grp.position.z = Math.abs(Math.sin(fk * Math.PI * 2.5)) * 0.25 * (1 - fk);
         if (fk >= 1) it.d.grp.quaternion.copy(c.fin.q[idx]);
       } else {
         it.w.x += (it.v.y * 2.2 - it.w.x) * Math.min(1, 3 * dt);
@@ -229,7 +232,7 @@ export function cupOpen(canvas, sides, onHit, count) {
         var a = it.w.length();
         if (a > 1e-4) { ax.copy(it.w).normalize(); q.setFromAxisAngle(ax, a * dt); it.d.grp.quaternion.premultiply(q); }
       }
-      it.d.grp.position.copy(it.p);
+      it.d.grp.position.x = it.p.x; it.d.grp.position.y = it.p.y; if (!c.fin) it.d.grp.position.z = 0;
     });
     if (c.fin && fk >= 1 && !c.fin.done) { c.fin.done = true; setTimeout(c.fin.cb, 250); }
     renderer.render(scene, camera);
