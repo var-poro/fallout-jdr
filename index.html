@@ -90,17 +90,20 @@ nav button.on{color:var(--g);background:#13261a}
 .ok{color:var(--g)}.ko{color:var(--r)}.wa{color:var(--a)}
 #dice{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:9;pointer-events:none;background:rgba(0,0,0,.45)}
 #dice.on{display:flex}
-.die{width:140px;height:140px;background:#0a100c;border:2px solid var(--g);border-radius:24px;box-shadow:0 0 34px #000,0 0 20px #1f6b3d;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:tumble .32s ease-in-out infinite}
-.die b{font-size:58px;color:var(--g);line-height:1}
-.die span{font-size:13px;color:var(--mu);letter-spacing:1px}
-.die.done{animation:pop .35s ease-out;border-color:var(--a)}
-.die.done b{color:var(--a)}
-@keyframes tumble{0%{transform:rotate(-16deg) translateY(0)}50%{transform:rotate(16deg) translateY(-18px)}100%{transform:rotate(-16deg) translateY(0)}}
-@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.die{width:176px;height:176px;display:flex;align-items:center;justify-content:center;animation:tumble .55s linear infinite;filter:drop-shadow(0 0 14px #1f6b3d) drop-shadow(0 10px 12px #000)}
+.die svg{width:100%;height:100%;overflow:visible}
+.die .f{fill:#10271a;stroke:var(--g);stroke-width:2.6;stroke-linejoin:round}
+.die .l{fill:none;stroke:#3a9a5f;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.die .dn{fill:var(--g);font-weight:700;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;text-anchor:middle;dominant-baseline:central}
+.die.done{animation:pop .45s ease-out}
+.die.done .f{stroke:var(--a)}
+.die.done .dn{fill:var(--a)}
+@keyframes tumble{0%{transform:perspective(520px) rotateX(0) rotateY(0) rotateZ(0) translateY(0)}25%{transform:perspective(520px) rotateX(90deg) rotateY(60deg) rotateZ(40deg) translateY(-28px)}50%{transform:perspective(520px) rotateX(180deg) rotateY(160deg) rotateZ(120deg) translateY(0)}75%{transform:perspective(520px) rotateX(270deg) rotateY(240deg) rotateZ(220deg) translateY(-18px)}100%{transform:perspective(520px) rotateX(360deg) rotateY(360deg) rotateZ(360deg) translateY(0)}}
+@keyframes pop{0%{transform:scale(.8) rotate(-8deg)}60%{transform:scale(1.15) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
 </style>
 </head>
 <body>
-<div id="dice"><div class="die" id="dieBox"><b>0</b><span></span></div></div>
+<div id="dice"><div class="die" id="dieBox"></div></div>
 <header id="hb"><div class="hp"><button class="red" data-pv="-5">−5</button><button class="red" data-pv="-1">−1</button><div id="hpv" data-tab="t3"><span>PV</span> <b id="hpn">0</b><span> / <i id="hpm" style="font-style:normal"></i></span></div><button data-pv="1">+1</button><button data-pv="5">+5</button></div><div class="bar"><i id="hbar"></i></div><div id="hdy" class="ko" style="font-size:13px;text-align:center"></div></header>
 <div id="roll" aria-live="polite">Touche un nom pour lancer le dé.</div>
 
@@ -301,18 +304,37 @@ function calc(){
 }
 
 /* ---- dés avec animation ---- */
+var DS={
+ 4:{f:"50,6 95,86 5,86",l:["50,58 50,6","50,58 95,86","50,58 5,86"],t:[50,72],fs:22},
+ 6:{f:"50,5 91,27 91,73 50,95 9,73 9,27",l:["9,27 50,50 91,27","50,50 50,95"],t:[50,27],fs:20},
+ 8:{f:"50,4 94,50 50,96 6,50",l:["6,50 94,50","28,50 50,96 72,50","28,50 50,4 72,50"],t:[50,32],fs:20},
+ 10:{f:"50,3 94,42 50,97 6,42",l:["6,42 50,62 94,42","50,62 50,97"],t:[50,36],fs:24},
+ 12:{f:"50,4 95,36 78,91 22,91 5,36",l:["50,28 73,45 64,72 36,72 27,45 50,28","50,4 50,28","95,36 73,45","78,91 64,72","22,91 36,72","5,36 27,45"],t:[50,53],fs:24},
+ 20:{f:"50,3 93,27 93,73 50,97 7,73 7,27",l:["50,22 80,72 20,72 50,22","7,27 50,22","93,27 50,22","7,27 20,72","93,27 80,72","50,97 20,72","50,97 80,72"],t:[50,52],fs:22}
+};
+function dieShape(k,tx){var o=DS[k],h='<polygon class="f" points="'+o.f+'"/>';o.l.forEach(function(x){h+='<polyline class="l" points="'+x+'"/>';});return h+'<text class="dn" x="'+o.t[0]+'" y="'+o.t[1]+'" font-size="'+o.fs+'">'+tx+'</text>';}
+function dieSVG(sides){
+  if(sides===100)return '<svg viewBox="0 0 140 100"><g transform="translate(0,14) scale(.7)">'+dieShape(10,"00")+'</g><g transform="translate(76,14) scale(.7)">'+dieShape(10,"0")+'</g></svg>';
+  var k=DS[sides]?sides:20;return '<svg viewBox="0 0 100 100">'+dieShape(k,"0")+'</svg>';
+}
+function setDie(box,sides,v){
+  var t=box.querySelectorAll(".dn");
+  if(sides===100){t[0].textContent=String(v===100?0:Math.floor(v/10)*10).padStart(2,"0");t[1].textContent=String(v%10);return;}
+  t[0].textContent=v;
+  var k=DS[sides]?sides:20,fs=DS[k].fs;t[0].setAttribute("font-size",String(v).length>=2?Math.round(fs*0.8):fs);
+}
 var rollT=null;
 function roll(sides,val,html){
   var box=$("dieBox"),el=$("dice"),n=0,tot=16;
   clearTimeout(rollT);
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches){show(html);return;}
-  box.className="die";box.querySelector("span").textContent="D"+sides;el.className="on";
+  box.className="die";box.innerHTML=dieSVG(sides);el.className="on";
   show("<span class='mu'>Lancer en cours…</span>");
   (function step(){
     n++;
-    if(n>=tot){box.className="die done";box.querySelector("b").textContent=val;rollT=setTimeout(function(){el.className="";show(html);},850);return;}
-    box.querySelector("b").textContent=d(sides);
-    rollT=setTimeout(step,50+n*9);
+    if(n>=tot){box.className="die done";setDie(box,sides,val);rollT=setTimeout(function(){el.className="";show(html);},900);return;}
+    setDie(box,sides,d(sides));
+    rollT=setTimeout(step,55+n*9);
   })();
 }
 function rollSk(n){var sk=skill(n),t=total(sk)+diff,r=d(100);
