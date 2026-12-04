@@ -1,5 +1,5 @@
-import {cupOpen,cupPush,cupClose} from "./cup.src.js";
-export {cupOpen,cupPush,cupClose};
+import {cupOpen,cupPush,cupClose,cupFinish} from "./cup.src.js";
+export {cupOpen,cupPush,cupClose,cupFinish};
 import DiceBox from "@3d-dice/dice-box-threejs";
 var box=null,busy=null,host=null;
 function init(el){

@@ -348,6 +348,8 @@ function setDie(box,sides,v){
 }
 var rollT=null,D3=null;
 try{import("./dice3d.js").then(function(m){D3=m;}).catch(function(){});}catch(e){}
+function reveal(sides,val,html){var el=$("dice"),g=$("gn");sfxReveal(sides===100&&val>=96);g.textContent=val;g.className=(sides===100&&val>=96)?"bad":"";void g.offsetWidth;g.className+=" on";el.className="on res";
+  rollT=setTimeout(function(){el.className="";g.className="";$("gl").style.opacity="";show(html);},2000);}
 function roll(sides,val,html,vals){
   var box=$("dieBox"),el=$("dice"),n=0,tot=16;
   clearTimeout(rollT);
@@ -356,9 +358,7 @@ function roll(sides,val,html,vals){
     try{
       box.style.display="none";$("gl").style.display="block";el.className="on";
       show("<span class='mu'>Lancer en cours…</span>");
-      D3.play($("gl"),sides,vals||val,function(){
-        var g=$("gn");sfxReveal(sides===100&&val>=96);g.textContent=val;g.className=(sides===100&&val>=96)?"bad":"";void g.offsetWidth;g.className+=" on";el.className="on res";
-        rollT=setTimeout(function(){el.className="";g.className="";$("gl").style.opacity="";show(html);},2000);});
+      D3.play($("gl"),sides,vals||val,function(){reveal(sides,val,html);});
       return;
     }catch(e){D3=null;}
   }
@@ -429,6 +429,8 @@ function freeRoll(){
   if(FS===100)n=1;
   for(i=0;i<n;i++){v.push(d(FS));t+=v[i];}
   var tot=t+m,txt=n+"D"+FS+(m?(m>0?"+":"")+m:"");
+  if(SK.cup&&n===1&&FS!==100&&D3&&D3.cupFinish){var htm="<b>"+txt+"</b> : <b class='wa'>"+tot+"</b>";SK.cup=false;D3.cupFinish(String(v[0]),function(){D3.cupClose();$("cupw").style.display="none";reveal(FS,tot,htm);});return;}
+  cupOff();
   roll(FS,tot,"<b>"+txt+"</b> : "+(n>1?v.join(" + ")+(m?(m>0?" + ":" − ")+Math.abs(m):"")+" = ":"")+"<b class='wa'>"+tot+"</b>",v);
 }
 document.addEventListener("click",function(e){
@@ -473,7 +475,7 @@ function skMotion(e){
 }
 setInterval(function(){
   if(!SK.on||!SK.cup)return;
-  if(Date.now()-SK.last>650){var enough=SK.spikes>=4;SK.spikes=0;SK.g=null;cupOff();if(enough&&$("t5").classList.contains("on")){ac();freeRoll();}else show("<span class='mu'>Secoue plus fort</span>");}
+  if(Date.now()-SK.last>650){var enough=SK.spikes>=4;SK.spikes=0;SK.g=null;if(enough&&$("t5").classList.contains("on")){ac();freeRoll();}else{cupOff();show("<span class='mu'>Secoue plus fort</span>");}}
 },120);
 setInterval(function(){if(!SK.cup&&Date.now()-SK.last>1500)SK.spikes=0;},500);
 window.addEventListener("devicemotion",skMotion);

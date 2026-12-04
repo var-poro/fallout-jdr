@@ -145,7 +145,15 @@ function buildDie(sides, kind, targetLabel) {
   grp.add(new Mesh(g, mat));
   var eg = new EdgesGeometry(g, 12);
   grp.add(new LineSegments(eg, new LineBasicMaterial({ color: 0xffe08a })));
-  var target = null;
+  function qFor(lbl) {
+    var target = null;
+    faces.forEach(function (f) { if (f.label === lbl && !target) target = f; });
+    if (!target) target = faces[0];
+    var q1 = new Quaternion().setFromUnitVectors(target.n, new Vector3(0, 0, 1));
+    var up = target.u.clone().applyQuaternion(q1);
+    var th = Math.PI / 2 - Math.atan2(up.y, up.x);
+    return new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), th).multiply(q1);
+  }
   faces.forEach(function (f) {
     var size = f.r * (sides === 6 ? 1.25 : sides === 4 ? 1.3 : sides === 12 ? 1.15 : sides === 10 ? 1.2 : 1.35);
     var m = new Mesh(new PlaneGeometry(size, size), new MeshBasicMaterial({ map: labelTex(f.label), transparent: true, depthWrite: false }));
@@ -153,15 +161,8 @@ function buildDie(sides, kind, targetLabel) {
     m.quaternion.setFromRotationMatrix(new Matrix4().makeBasis(r, f.u, f.n));
     m.position.copy(f.c).addScaledVector(f.n, 0.012);
     grp.add(m);
-    if (f.label === targetLabel && !target) target = f;
   });
-  if (!target) target = faces[0];
-  var q1 = new Quaternion().setFromUnitVectors(target.n, new Vector3(0, 0, 1));
-  var up = target.u.clone().applyQuaternion(q1);
-  var th = Math.PI / 2 - Math.atan2(up.y, up.x);
-  var q2 = new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), th);
-  var qF = q2.multiply(q1);
-  return { grp: grp, qF: qF };
+  return { grp: grp, qFor: qFor };
 }
 
 function disposeAll(root) {
@@ -181,12 +182,13 @@ export function cupOpen(canvas, sides, onHit) {
   var d = buildDie(s, "n", String(n));
   d.grp.scale.setScalar(0.28);
   scene.add(d.grp);
-  cup = { d: d, p: new Vector3(0, 0, 0), v: new Vector3(), w: new Vector3(1, 0.5, 0), raf: null, t: performance.now(), onHit: onHit };
+  cup = { fin: null, d: d, p: new Vector3(0, 0, 0), v: new Vector3(), w: new Vector3(1, 0.5, 0), raf: null, t: performance.now(), onHit: onHit };
   var hh = 5 * Math.tan(17.5 * Math.PI / 180), hw = hh * W / H, rd = 0.34, q = new Quaternion(), ax = new Vector3();
   function frame(now) {
     var c = cup; if (!c) return;
     var dt = Math.min(0.033, (now - c.t) / 1000); c.t = now;
-    c.v.y -= 6 * dt;
+    if (c.fin) { c.v.y -= 6 * dt * (1 - c.fin.k); }
+    else c.v.y -= 6 * dt;
     c.v.multiplyScalar(1 - 0.6 * dt);
     c.p.addScaledVector(c.v, dt);
     var lx = hw - rd, ly = hh - rd, hit = 0;
@@ -204,6 +206,14 @@ export function cupOpen(canvas, sides, onHit) {
     var a = c.w.length();
     if (a > 1e-4) { ax.copy(c.w).normalize(); q.setFromAxisAngle(ax, a * dt); c.d.grp.quaternion.premultiply(q); }
     else c.d.grp.quaternion.premultiply(q.identity());
+    if (c.fin) {
+      var f = c.fin, k = Math.min(1, (now - f.t0) / 1100), e = k * k * (3 - 2 * k);
+      f.k = e;
+      c.w.multiplyScalar(1 - 4 * dt);
+      c.v.multiplyScalar(1 - 3 * dt);
+      c.d.grp.quaternion.slerp(f.q, Math.min(1, e * 0.25 + 0.02));
+      if (k >= 1 && !f.done) { f.done = true; c.d.grp.quaternion.copy(f.q); setTimeout(f.cb, 250); }
+    }
     c.d.grp.position.copy(c.p);
     renderer.render(scene, camera);
     c.raf = requestAnimationFrame(frame);
@@ -222,3 +232,9 @@ export function cupClose() {
   cup = null;
   if (renderer) renderer.clear();
 }
+
+export function cupFinish(label, cb) {
+  if (!cup) { cb(); return; }
+  cup.fin = { t0: performance.now(), q: cup.d.qFor(label), cb: cb, k: 0, done: false };
+}
+export function cupActive() { return !!cup; }
