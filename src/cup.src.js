@@ -9,7 +9,8 @@ var W = 300, H = 300;
 var renderer, scene, camera, raf = null, current = null;
 
 function ensure(canvas) {
-  if (renderer && renderer.domElement === canvas) return;
+  W = Math.max(200, window.innerWidth); H = Math.max(200, window.innerHeight);
+  if (renderer && renderer.domElement === canvas) { renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); return; }
   renderer = new WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(W, H, false);
@@ -17,10 +18,10 @@ function ensure(canvas) {
   camera = new PerspectiveCamera(35, W / H, 0.1, 50);
   camera.position.set(0, 0, 5);
   scene.add(new AmbientLight(0xffffff, 0.45));
-  var dl = new DirectionalLight(0xffffff, 0.9);
+  var dl = new DirectionalLight(0xffffff, 0.7);
   dl.position.set(2, 3, 5);
   scene.add(dl);
-  var pl = new PointLight(0xffb52e, 6, 20);
+  var pl = new PointLight(0xffb52e, 2, 20);
   pl.position.set(-3, -2, 3);
   scene.add(pl);
 }
@@ -178,26 +179,24 @@ export function cupOpen(canvas, sides, onHit) {
   var s = sides === 100 ? 10 : sides;
   var n = Math.max(1, Math.floor(Math.random() * s));
   var d = buildDie(s, "n", String(n));
-  d.grp.scale.setScalar(0.5);
+  d.grp.scale.setScalar(0.28);
   scene.add(d.grp);
-  cup = { d: d, p: new Vector3(0, -0.8, 0), v: new Vector3(), w: new Vector3(1, 0.5, 0), raf: null, t: performance.now(), onHit: onHit };
-  var R = 0.95, q = new Quaternion(), ax = new Vector3();
+  cup = { d: d, p: new Vector3(0, 0, 0), v: new Vector3(), w: new Vector3(1, 0.5, 0), raf: null, t: performance.now(), onHit: onHit };
+  var hh = 5 * Math.tan(17.5 * Math.PI / 180), hw = hh * W / H, rd = 0.34, q = new Quaternion(), ax = new Vector3();
   function frame(now) {
     var c = cup; if (!c) return;
     var dt = Math.min(0.033, (now - c.t) / 1000); c.t = now;
     c.v.y -= 6 * dt;
     c.v.multiplyScalar(1 - 0.6 * dt);
     c.p.addScaledVector(c.v, dt);
-    var r = Math.hypot(c.p.x, c.p.y);
-    if (r > R) {
-      var nx = c.p.x / r, ny = c.p.y / r;
-      c.p.x = nx * R; c.p.y = ny * R;
-      var vn = c.v.x * nx + c.v.y * ny;
-      if (vn > 0) {
-        c.v.x -= 1.6 * vn * nx; c.v.y -= 1.6 * vn * ny;
-        c.w.x += (Math.random() - 0.5) * vn * 6; c.w.y += (Math.random() - 0.5) * vn * 6; c.w.z += (Math.random() - 0.5) * vn * 6;
-        if (c.onHit && vn > 0.5) c.onHit(Math.min(1, vn / 5));
-      }
+    var lx = hw - rd, ly = hh - rd, hit = 0;
+    if (c.p.x > lx) { c.p.x = lx; if (c.v.x > 0) { hit = Math.max(hit, c.v.x); c.v.x *= -0.7; } }
+    if (c.p.x < -lx) { c.p.x = -lx; if (c.v.x < 0) { hit = Math.max(hit, -c.v.x); c.v.x *= -0.7; } }
+    if (c.p.y > ly) { c.p.y = ly; if (c.v.y > 0) { hit = Math.max(hit, c.v.y); c.v.y *= -0.7; } }
+    if (c.p.y < -ly) { c.p.y = -ly; if (c.v.y < 0) { hit = Math.max(hit, -c.v.y); c.v.y *= -0.7; } }
+    if (hit > 0.4) {
+      c.w.x += (Math.random() - 0.5) * hit * 6; c.w.y += (Math.random() - 0.5) * hit * 6; c.w.z += (Math.random() - 0.5) * hit * 6;
+      if (c.onHit) c.onHit(Math.min(1, hit / 5));
     }
     c.w.x += (c.v.y * 2.2 - c.w.x) * Math.min(1, 3 * dt);
     c.w.y += (-c.v.x * 2.2 - c.w.y) * Math.min(1, 3 * dt);

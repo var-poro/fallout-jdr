@@ -92,7 +92,7 @@ nav button.on{color:var(--g);background:#2a1a07}
 .ok{color:var(--g)}.ko{color:var(--r)}.wa{color:var(--a)}
 #dice{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:9;pointer-events:none;background:rgba(0,0,0,.45)}
 #dice.on{display:flex}
-#cupw{display:none;width:min(80vw,300px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:7px solid #6b4514;background:radial-gradient(circle at 40% 35%,#3a2308,#0e0702 80%);box-shadow:inset 0 0 40px #000,0 0 50px rgba(255,150,30,.3)}#cupw canvas{width:100%;height:100%;display:block}
+#cupw{display:none;position:fixed;inset:0}#cupw canvas{width:100%;height:100%;display:block}
 #dice{transition:background .4s}#dice.res{background:rgba(0,0,0,.75)}
 #dice.res #gl{opacity:.12;transition:opacity .5s}
 #gn{position:absolute;left:0;right:0;top:50%;text-align:center;padding:120px 0;font:800 120px/1 Georgia,'Times New Roman',serif;color:#fff3c4;opacity:0;transform:translateY(-50%) scale(.4);pointer-events:none;text-shadow:0 0 8px #ffd35a,0 0 24px #ffb020,0 0 60px #ff8a00,0 0 110px #ff6a00}
@@ -113,7 +113,7 @@ nav button.on{color:var(--g);background:#2a1a07}
 </style>
 </head>
 <body>
-<div id="dice"><div id="cupw"><canvas id="cv" width="300" height="300"></canvas></div><div id="gl"></div><div id="gn"></div><div class="die" id="dieBox"></div></div>
+<div id="dice"><div id="cupw"><canvas id="cv"></canvas></div><div id="gl"></div><div id="gn"></div><div class="die" id="dieBox"></div></div>
 <header id="hb"><div class="hp"><button class="red" data-pv="-5">−5</button><button class="red" data-pv="-1">−1</button><div id="hpv" data-tab="t3"><span>PV</span> <b id="hpn">0</b><span> / <i id="hpm" style="font-style:normal"></i></span></div><button data-pv="1">+1</button><button data-pv="5">+5</button></div><div class="bar"><i id="hbar"></i></div><div id="hdy" class="ko" style="font-size:13px;text-align:center"></div></header>
 <div id="roll" aria-live="polite">Touche un nom pour lancer le dé.</div>
 
