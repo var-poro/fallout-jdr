@@ -174,47 +174,64 @@ function disposeAll(root) {
 
 
 var cup=null;
-export function cupOpen(canvas, sides, onHit) {
+export function cupOpen(canvas, sides, onHit, count) {
   cupClose();
   ensure(canvas);
+  var items = [], N = sides === 100 ? 2 : Math.max(1, Math.min(6, count || 1));
   var s = sides === 100 ? 10 : sides;
-  var n = Math.max(1, Math.floor(Math.random() * s));
-  var d = buildDie(s, "n", String(n));
-  d.grp.scale.setScalar(0.28);
-  scene.add(d.grp);
-  cup = { fin: null, d: d, p: new Vector3(0, 0, 0), v: new Vector3(), w: new Vector3(1, 0.5, 0), raf: null, t: performance.now(), onHit: onHit };
-  var hh = 5 * Math.tan(17.5 * Math.PI / 180), hw = hh * W / H, rd = 0.34, q = new Quaternion(), ax = new Vector3();
+  var sc = (N > 1 ? Math.min(0.26, 0.8 / N) : 0.28) * (s === 4 ? 0.7 : 1);
+  for (var i = 0; i < N; i++) {
+    var kind = sides === 100 ? (i === 0 ? "t" : "u") : "n";
+    var lab = kind === "t" ? "00" : kind === "u" ? "0" : String(1 + Math.floor(Math.random() * s));
+    var d = buildDie(s, kind, lab);
+    d.grp.scale.setScalar(sc);
+    scene.add(d.grp);
+    items.push({ d: d, p: new Vector3((i - (N - 1) / 2) * 0.35, 0, 0), v: new Vector3(), w: new Vector3(1, 0.5, 0) });
+  }
+  cup = { fin: null, items: items, raf: null, t: performance.now(), onHit: onHit, rd: 0.34 * (sc / 0.28) };
+  var hh = 5 * Math.tan(17.5 * Math.PI / 180), hw = hh * W / H, q = new Quaternion(), ax = new Vector3();
   function frame(now) {
     var c = cup; if (!c) return;
     var dt = Math.min(0.033, (now - c.t) / 1000); c.t = now;
-    if (c.fin) { c.v.y -= 6 * dt * (1 - c.fin.k); }
-    else c.v.y -= 6 * dt;
-    c.v.multiplyScalar(1 - 0.6 * dt);
-    c.p.addScaledVector(c.v, dt);
-    var lx = hw - rd, ly = hh - rd, hit = 0;
-    if (c.p.x > lx) { c.p.x = lx; if (c.v.x > 0) { hit = Math.max(hit, c.v.x); c.v.x *= -0.7; } }
-    if (c.p.x < -lx) { c.p.x = -lx; if (c.v.x < 0) { hit = Math.max(hit, -c.v.x); c.v.x *= -0.7; } }
-    if (c.p.y > ly) { c.p.y = ly; if (c.v.y > 0) { hit = Math.max(hit, c.v.y); c.v.y *= -0.7; } }
-    if (c.p.y < -ly) { c.p.y = -ly; if (c.v.y < 0) { hit = Math.max(hit, -c.v.y); c.v.y *= -0.7; } }
-    if (hit > 0.4) {
-      c.w.x += (Math.random() - 0.5) * hit * 6; c.w.y += (Math.random() - 0.5) * hit * 6; c.w.z += (Math.random() - 0.5) * hit * 6;
-      if (c.onHit) c.onHit(Math.min(1, hit / 5));
-    }
-    c.w.x += (c.v.y * 2.2 - c.w.x) * Math.min(1, 3 * dt);
-    c.w.y += (-c.v.x * 2.2 - c.w.y) * Math.min(1, 3 * dt);
-    c.w.multiplyScalar(1 - 0.5 * dt);
-    var a = c.w.length();
-    if (a > 1e-4) { ax.copy(c.w).normalize(); q.setFromAxisAngle(ax, a * dt); c.d.grp.quaternion.premultiply(q); }
-    else c.d.grp.quaternion.premultiply(q.identity());
-    if (c.fin) {
-      var f = c.fin, k = Math.min(1, (now - f.t0) / 1100), e = k * k * (3 - 2 * k);
-      f.k = e;
-      c.w.multiplyScalar(1 - 4 * dt);
-      c.v.multiplyScalar(1 - 3 * dt);
-      c.d.grp.quaternion.slerp(f.q, Math.min(1, e * 0.25 + 0.02));
-      if (k >= 1 && !f.done) { f.done = true; c.d.grp.quaternion.copy(f.q); setTimeout(f.cb, 250); }
-    }
-    c.d.grp.position.copy(c.p);
+    var fk = 0, fdone = false;
+    if (c.fin) { fk = Math.min(1, (now - c.fin.t0) / 1100); c.fin.k = fk * fk * (3 - 2 * fk); }
+    var lx = hw - c.rd, ly = hh - c.rd;
+    c.items.forEach(function (it, idx) {
+      it.v.y -= 6 * dt * (c.fin ? 1 - c.fin.k : 1);
+      it.v.multiplyScalar(1 - (c.fin ? 3.6 : 0.6) * dt);
+      it.p.addScaledVector(it.v, dt);
+      var hit = 0;
+      if (it.p.x > lx) { it.p.x = lx; if (it.v.x > 0) { hit = Math.max(hit, it.v.x); it.v.x *= -0.7; } }
+      if (it.p.x < -lx) { it.p.x = -lx; if (it.v.x < 0) { hit = Math.max(hit, -it.v.x); it.v.x *= -0.7; } }
+      if (it.p.y > ly) { it.p.y = ly; if (it.v.y > 0) { hit = Math.max(hit, it.v.y); it.v.y *= -0.7; } }
+      if (it.p.y < -ly) { it.p.y = -ly; if (it.v.y < 0) { hit = Math.max(hit, -it.v.y); it.v.y *= -0.7; } }
+      for (var j = 0; j < idx; j++) {
+        var o = c.items[j], dx = it.p.x - o.p.x, dy = it.p.y - o.p.y, dist = Math.hypot(dx, dy), md = c.rd * 1.7;
+        if (dist < md && dist > 1e-4) {
+          var nx = dx / dist, ny = dy / dist, push = (md - dist) / 2;
+          it.p.x += nx * push; it.p.y += ny * push; o.p.x -= nx * push; o.p.y -= ny * push;
+          var rv = (it.v.x - o.v.x) * nx + (it.v.y - o.v.y) * ny;
+          if (rv < 0) { it.v.x -= rv * nx; it.v.y -= rv * ny; o.v.x += rv * nx; o.v.y += rv * ny; hit = Math.max(hit, -rv); }
+        }
+      }
+      if (hit > 0.4) {
+        it.w.x += (Math.random() - 0.5) * hit * 6; it.w.y += (Math.random() - 0.5) * hit * 6; it.w.z += (Math.random() - 0.5) * hit * 6;
+        if (c.onHit) c.onHit(Math.min(1, hit / 5));
+      }
+      if (c.fin) {
+        it.w.multiplyScalar(1 - 4 * dt);
+        it.d.grp.quaternion.slerp(c.fin.q[idx], Math.min(1, c.fin.k * 0.25 + 0.02));
+        if (fk >= 1) it.d.grp.quaternion.copy(c.fin.q[idx]);
+      } else {
+        it.w.x += (it.v.y * 2.2 - it.w.x) * Math.min(1, 3 * dt);
+        it.w.y += (-it.v.x * 2.2 - it.w.y) * Math.min(1, 3 * dt);
+        it.w.multiplyScalar(1 - 0.5 * dt);
+        var a = it.w.length();
+        if (a > 1e-4) { ax.copy(it.w).normalize(); q.setFromAxisAngle(ax, a * dt); it.d.grp.quaternion.premultiply(q); }
+      }
+      it.d.grp.position.copy(it.p);
+    });
+    if (c.fin && fk >= 1 && !c.fin.done) { c.fin.done = true; setTimeout(c.fin.cb, 250); }
     renderer.render(scene, camera);
     c.raf = requestAnimationFrame(frame);
   }
@@ -222,20 +239,21 @@ export function cupOpen(canvas, sides, onHit) {
 }
 export function cupPush(ix, iy) {
   if (!cup) return;
-  cup.v.x += ix; cup.v.y += iy;
-  var m = cup.v.length(); if (m > 9) cup.v.multiplyScalar(9 / m);
+  cup.items.forEach(function (it) {
+    it.v.x += ix * (0.8 + Math.random() * 0.4); it.v.y += iy * (0.8 + Math.random() * 0.4);
+    var m = it.v.length(); if (m > 9) it.v.multiplyScalar(9 / m);
+  });
 }
 export function cupClose() {
   if (!cup) return;
   if (cup.raf) cancelAnimationFrame(cup.raf);
-  scene.remove(cup.d.grp); disposeAll(cup.d.grp);
+  cup.items.forEach(function (it) { scene.remove(it.d.grp); disposeAll(it.d.grp); });
   cup = null;
   if (renderer) renderer.clear();
 }
-
-export function cupFinish(label, cb) {
+export function cupFinish(labels, cb) {
   if (!cup) { cb(); return; }
-  cup.fin = { t0: performance.now(), q: cup.d.qFor(label), cb: cb, k: 0, done: false };
+  cup.fin = { t0: performance.now(), q: cup.items.map(function (it, i) { return it.d.qFor(labels[i]); }), cb: cb, k: 0, done: false };
 }
 export function cupActive() { return !!cup; }
 
