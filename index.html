@@ -53,6 +53,7 @@ label{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;c
 .nm{cursor:pointer;line-height:1.2}
 .nm small{display:block;color:var(--mu);font-size:12px}
 .nm:active{color:var(--g)}
+.ab{display:inline-block;margin-left:12px;padding:1px 7px;border:1px solid var(--ln);border-radius:5px;font-size:12px;letter-spacing:1px;color:var(--g);vertical-align:2px}
 .tot{text-align:center;color:var(--a);font-weight:700;font-size:18px}
 .bs{text-align:center;color:var(--mu)}
 .sp{grid-template-columns:1fr 54px 54px 46px}
@@ -248,7 +249,7 @@ function setP(p,v){var o=S,k=p.split(".");for(var i=0;i<k.length-1;i++){if(o[k[i
 /* ---- construction ---- */
 function build(){
   var h="";
-  ATT.forEach(function(a){h+='<div class="tr sp"><div class="nm" data-att="'+a[0]+'">'+a[1]+' <b>'+a[0]+'</b><small>'+a[2]+'</small></div><input type="number" inputmode="numeric" data-b="sp.'+a[0]+'" data-t="n"><input type="number" inputmode="numeric" data-b="spb.'+a[0]+'" data-t="n"><div class="tot" data-spt="'+a[0]+'"></div></div>';});
+  ATT.forEach(function(a){h+='<div class="tr sp"><div class="nm" data-att="'+a[0]+'">'+a[1]+'<b class="ab">'+a[0]+'</b><small>'+a[2]+'</small></div><input type="number" inputmode="numeric" data-b="sp.'+a[0]+'" data-t="n"><input type="number" inputmode="numeric" data-b="spb.'+a[0]+'" data-t="n"><div class="tot" data-spt="'+a[0]+'"></div></div>';});
   $("spl").innerHTML=h;
   h="";
   SK.forEach(function(k){var n=k[0];h+='<div class="tr sk"><button class="tg" data-tag="'+n+'"></button><div class="nm" data-sk="'+n+'">'+n+'<small>'+k[1]+'</small></div><div class="bs" data-skb="'+n+'"></div><input type="number" inputmode="numeric" data-b="pts.'+n+'" data-t="n"><input type="number" inputmode="numeric" data-b="bonus.'+n+'" data-t="n"><div class="tot" data-skt="'+n+'"></div></div>';});
