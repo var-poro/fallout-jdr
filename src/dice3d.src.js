@@ -9,7 +9,10 @@ export function play(el,sides,val,done){
   var fin=false,end=function(){if(fin)return;fin=true;done();};
   init(el).then(function(){
     var p;
-    if(sides===100){
+    if(sides===100&&Array.isArray(val))val=val[0];
+    if(Array.isArray(val)){
+      p=box.roll(val.length+"d"+sides+"@"+val.join(","));
+    }else if(sides===100){
       var u=val%10,t=Math.floor(val/10)%10*10;
       p=box.roll("1d100@"+t).then(function(){});
       box.add&&box.add("1d10@"+(u===0?10:u));

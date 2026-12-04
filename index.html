@@ -215,11 +215,22 @@ nav button.on{color:var(--g);background:#2a1a07}
   </div>
 </section>
 
+<section class="tab" id="t5">
+  <div class="sec">
+    <div class="sh"><h2>Lancer libre</h2><span>choisis tes dés</span></div>
+    <div class="chips" id="fd"><button data-fs="4">D4</button><button data-fs="6">D6</button><button data-fs="8">D8</button><button data-fs="10">D10</button></div>
+    <div class="chips" id="fd2"><button data-fs="12">D12</button><button data-fs="20" class="on">D20</button><button data-fs="100">D100</button></div>
+    <div class="g2"><div><label>Nombre de dés</label><input type="number" inputmode="numeric" id="fn" value="1" min="1" max="6"></div><div><label>Modificateur</label><input type="number" inputmode="numeric" id="fm" value="0"></div></div>
+    <button id="fgo" class="strike" style="width:100%;flex:none">Lancer</button>
+  </div>
+</section>
+
 <nav>
   <button data-tab="t1" class="on">Identité</button>
   <button data-tab="t2">Compétences</button>
   <button data-tab="t3">État</button>
   <button data-tab="t4">Sac</button>
+  <button data-tab="t5">Dés</button>
 </nav>
 
 <script>
@@ -334,7 +345,7 @@ function setDie(box,sides,v){
 }
 var rollT=null,D3=null;
 try{import("./dice3d.js").then(function(m){D3=m;}).catch(function(){});}catch(e){}
-function roll(sides,val,html){
+function roll(sides,val,html,vals){
   var box=$("dieBox"),el=$("dice"),n=0,tot=16;
   clearTimeout(rollT);
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches){show(html);return;}
@@ -342,7 +353,7 @@ function roll(sides,val,html){
     try{
       box.style.display="none";$("gl").style.display="block";el.className="on";
       show("<span class='mu'>Lancer en cours…</span>");
-      D3.play($("gl"),sides,val,function(){
+      D3.play($("gl"),sides,vals||val,function(){
         var g=$("gn");g.textContent=val;g.className=(sides===100&&val>=96)?"bad":"";void g.offsetWidth;g.className+=" on";el.className="on res";
         rollT=setTimeout(function(){el.className="";g.className="";$("gl").style.opacity="";show(html);},2000);});
       return;
@@ -408,6 +419,20 @@ document.addEventListener("click",function(e){
 load();build();save();
 try{if(navigator.storage&&navigator.storage.persist){navigator.storage.persist();}}catch(e){}
 try{if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}}catch(e){}
+
+var FS=20;
+function freeRoll(){
+  var n=Math.max(1,Math.min(6,parseInt($("fn").value)||1)),m=parseInt($("fm").value)||0,v=[],t=0,i;
+  if(FS===100)n=1;
+  for(i=0;i<n;i++){v.push(d(FS));t+=v[i];}
+  var tot=t+m,txt=n+"D"+FS+(m?(m>0?"+":"")+m:"");
+  roll(FS,tot,"<b>"+txt+"</b> : "+(n>1?v.join(" + ")+(m?(m>0?" + ":" − ")+Math.abs(m):"")+" = ":"")+"<b class='wa'>"+tot+"</b>",v);
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-fs]");
+  if(b){FS=+b.getAttribute("data-fs");document.querySelectorAll("[data-fs]").forEach(function(x){x.className=(x===b)?"on":"";});return;}
+  if(e.target.closest("#fgo"))freeRoll();
+});
 </script>
 </body>
 </html>
