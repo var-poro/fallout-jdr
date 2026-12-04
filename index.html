@@ -4,357 +4,353 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0e1410">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0d130f">
 <meta name="apple-mobile-web-app-title" content="Handy">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<title>Handy – Compagnon de jeu</title>
+<title>Fiche de survivant</title>
 <style>
-:root{--bg:#0e1410;--panel:#152019;--line:#2a4a35;--g:#6dff9a;--g2:#3fae66;--amb:#ffb43a;--red:#ff6b5b;--tx:#d7f5e0;--mut:#86ad94}
+:root{--bg:#0d130f;--pn:#141d17;--fd:#0a100c;--ln:#2c4a37;--g:#7dffa6;--a:#ffb43a;--r:#ff6b5b;--tx:#dcf5e5;--mu:#86ad94}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-body{max-width:620px;margin:auto;padding:calc(env(safe-area-inset-top) + 8px) 10px calc(env(safe-area-inset-bottom) + 150px)}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.35 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+body{max-width:560px;margin:auto;padding:calc(env(safe-area-inset-top) + 6px) 10px calc(env(safe-area-inset-bottom) + 150px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-<style>
-header{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-header input{flex:1;background:transparent;border:0;border-bottom:1px dashed var(--g2);color:var(--g);font:inherit;font-size:20px;font-weight:700;padding:4px 0;min-width:0}
-#sync{font-size:12px;color:var(--mut);white-space:nowrap}
-#sync.ok{color:var(--g)}#sync.err{color:var(--red)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
-h2{font-size:13px;color:var(--amb);text-transform:uppercase;letter-spacing:1px;margin:0 0 8px}
-button,select,input,textarea{font:inherit}
-button{background:#1d3326;color:var(--g);border:1px solid var(--g2);border-radius:8px;padding:10px 12px;font-weight:600;min-height:44px}
-button:active{background:var(--g2);color:#04110a}
-button.red{color:var(--red);border-color:var(--red)}
-button.amb{color:var(--amb);border-color:var(--amb)}
-button:disabled{opacity:.35}
-.sm{min-height:36px;padding:6px 10px;font-size:14px}
-input[type=number],input[type=text],select,textarea{background:#0f1a13;border:1px solid var(--line);border-radius:8px;color:var(--tx);padding:8px;min-width:0}
-input[type=number]{width:70px;text-align:center}
-.pvbar{height:22px;background:#0b1510;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:6px 0}
-.pvbar i{display:block;height:100%;background:var(--g2);transition:width .2s}
-.big{font-size:44px;font-weight:700;color:var(--g);line-height:1}
-.big small{font-size:18px;color:var(--mut);font-weight:400}
-.btns{display:flex;gap:6px;flex-wrap:wrap}
-.btns button{flex:1;min-width:52px}
-.row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #1d3326}
-.row:last-child{border:0}
-.row .l{flex:1;min-width:0}
-.row .l small{display:block;color:var(--mut);font-size:13px}
-.v{min-width:34px;text-align:center;font-size:18px;color:var(--amb);font-weight:700}
-.mut{color:var(--mut);font-size:13px}
-.ok{color:var(--g)}.ko{color:var(--red)}.warn{color:var(--amb)}
-nav{position:fixed;left:0;right:0;bottom:0;background:#0b1510;border-top:1px solid var(--g2);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav button{flex:1;border:0;border-radius:0;background:transparent;min-height:54px;font-size:14px;color:var(--mut)}
-nav button.on{color:var(--g);background:#13261a}
-#roll{position:fixed;left:8px;right:8px;bottom:calc(60px + env(safe-area-inset-bottom));background:#0b1510;border:1px solid var(--g2);border-radius:10px;padding:8px 10px;z-index:4;max-width:604px;margin:auto;box-shadow:0 0 14px #000;font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{background:var(--fd);border:1px solid var(--ln);border-radius:6px;padding:7px 8px;min-width:0;width:100%}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--g);border-color:var(--g)}
+input[type=number]{text-align:center;padding:7px 2px;-moz-appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+textarea{min-height:64px;resize:vertical}
+button{background:var(--pn);border:1px solid var(--ln);border-radius:6px;padding:8px 10px;min-height:40px;cursor:pointer}
+button:active{background:var(--g);color:#04110a}
 .tab{display:none}.tab.on{display:block}
-.tag{width:40px;padding:0;min-height:40px}.tag.on{background:var(--amb);color:#201400;border-color:var(--amb)}
-.chips{display:flex;gap:6px;margin:6px 0 10px}
-.chips button{flex:1;min-height:38px;font-size:14px;padding:4px;color:var(--mut);border-color:var(--line)}
+.sec{border:1px solid var(--ln);border-radius:10px;background:var(--pn);padding:10px;margin:0 0 10px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--ln);padding-bottom:5px;margin-bottom:8px}
+.sh h2{margin:0;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:var(--g)}
+.sh span{font-size:12px;color:var(--mu);text-align:right}
+label{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mu);margin:0 0 2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px}
+.th,.tr{display:grid;align-items:center;gap:6px}
+.th{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mu);padding:0 0 4px;text-align:center}
+.th :first-child{text-align:left}
+.tr{padding:4px 0;border-top:1px dashed #243d2d}
+.nm{cursor:pointer;line-height:1.2}
+.nm small{display:block;color:var(--mu);font-size:12px}
+.nm:active{color:var(--g)}
+.tot{text-align:center;color:var(--a);font-weight:700;font-size:18px}
+.bs{text-align:center;color:var(--mu)}
+.sp{grid-template-columns:1fr 54px 54px 46px}
+.sk{grid-template-columns:30px 1fr 30px 46px 46px 40px;gap:5px}
+.sk .nm{font-size:15px}
+.tg{width:30px;min-height:30px;padding:0;font-size:16px;line-height:1;color:var(--a);background:var(--fd)}
+.tg.on{background:var(--a);color:#201400;border-color:var(--a)}
+.race{grid-template-columns:1fr 38px 66px 50px}
+.big{font-size:40px;font-weight:700;color:var(--g);line-height:1}
+.pvr{display:flex;align-items:center;gap:6px}
+.pvr input.big{width:92px;font-size:34px;font-weight:700;color:var(--g);text-align:center;padding:2px}
+.pvr .mx{font-size:20px;color:var(--mu)}
+.pvr button{min-width:46px;flex:1}
+.red{color:var(--r);border-color:#6b2a24}
+.bar{height:14px;background:var(--fd);border:1px solid var(--ln);border-radius:5px;margin:8px 0;overflow:hidden}
+.bar i{display:block;height:100%;transition:width .2s}
+.mu{color:var(--mu);font-size:13px}
+.r2{display:grid;grid-template-columns:1fr 70px;gap:6px;align-items:center}
+.wp{border-top:1px dashed #243d2d;padding:8px 0}
+.wp:first-of-type{border-top:0}
+.wrow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.wd{display:grid;grid-template-columns:1fr 54px 54px;gap:6px;margin-bottom:6px;align-items:center}
+.it{display:grid;grid-template-columns:1fr 54px 34px;gap:6px;margin-bottom:6px}
+.it input:nth-child(3){grid-column:1/-1}
+.ap{display:grid;grid-template-columns:28px 1fr 74px;gap:6px;align-items:center;margin-bottom:6px}
+.ap b{color:var(--mu);text-align:right}
+.chips{display:flex;gap:6px;margin:0 0 10px}
+.chips button{flex:1;min-height:36px;padding:4px 2px;font-size:14px;color:var(--mu)}
 .chips button.on{color:var(--g);border-color:var(--g);background:#13261a}
-textarea{width:100%;min-height:90px}
-details summary{color:var(--g);padding:6px 0}
-ul{margin:4px 0;padding-left:18px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#0a100c;border-top:1px solid var(--ln);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;border:0;border-radius:0;background:transparent;min-height:50px;font-size:13px;color:var(--mu)}
+nav button.on{color:var(--g);background:#13261a}
+#roll{position:fixed;left:8px;right:8px;bottom:calc(56px + env(safe-area-inset-bottom));max-width:544px;margin:auto;background:#0a100c;border:1px solid var(--g);border-radius:10px;padding:8px 10px;z-index:4;font-size:15px;box-shadow:0 0 14px #000}
+.ok{color:var(--g)}.ko{color:var(--r)}.wa{color:var(--a)}
 #dice{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:9;pointer-events:none;background:rgba(0,0,0,.45)}
 #dice.on{display:flex}
-.die{width:140px;height:140px;background:#0b1510;border:2px solid var(--g);border-radius:24px;box-shadow:0 0 34px #000,0 0 20px var(--g2);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:tumble .32s ease-in-out infinite}
+.die{width:140px;height:140px;background:#0a100c;border:2px solid var(--g);border-radius:24px;box-shadow:0 0 34px #000,0 0 20px #1f6b3d;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:tumble .32s ease-in-out infinite}
 .die b{font-size:58px;color:var(--g);line-height:1}
-.die span{font-size:13px;color:var(--mut);letter-spacing:1px}
-.die.done{animation:pop .35s ease-out;border-color:var(--amb)}
-.die.done b{color:var(--amb)}
+.die span{font-size:13px;color:var(--mu);letter-spacing:1px}
+.die.done{animation:pop .35s ease-out;border-color:var(--a)}
+.die.done b{color:var(--a)}
 @keyframes tumble{0%{transform:rotate(-16deg) translateY(0)}50%{transform:rotate(16deg) translateY(-18px)}100%{transform:rotate(-16deg) translateY(0)}}
 @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
 </style>
 </head>
 <body>
-<header><input id="nom" aria-label="Nom"><span id="sync">…</span></header>
 <div id="dice"><div class="die" id="dieBox"><b>0</b><span></span></div></div>
-<div id="roll" aria-live="polite">Touche une compétence ou un dé.</div>
+<div id="roll" aria-live="polite">Touche un nom (attribut, compétence, arme) pour lancer.</div>
 
-<section class="tab on" id="t-combat">
-  <div class="card">
-    <h2>Points de vie</h2>
-    <div class="big"><span id="pv">0</span> <small>/ <span id="pvmax">0</span></small></div>
-    <div class="pvbar"><i id="pvbarI"></i></div>
-    <div class="btns"><button class="red" data-pv="-10">−10</button><button class="red" data-pv="-5">−5</button><button class="red" data-pv="-1">−1</button><button data-pv="1">+1</button><button data-pv="5">+5</button><button data-pv="10">+10</button></div>
-    <div class="btns" style="margin-top:6px;align-items:center">
-      <input type="number" id="pvfree" inputmode="numeric" placeholder="x"><button class="red" id="pvDmg">Dégâts</button><button id="pvHeal">Soin</button>
-    </div>
-    <div class="btns" style="margin-top:6px"><button class="amb sm" id="shortRest">Repos court (+25 %)</button><button class="amb sm" id="longRest">Repos long (tout)</button></div>
-    <div id="dying" class="warn" style="margin-top:8px"></div>
+<!-- PAGE 1 : IDENTITÉ + SPECIAL -->
+<section class="tab on" id="t1">
+  <div class="sec">
+    <div class="sh"><h2>Identité</h2><span id="sync"></span></div>
+    <div class="g3"><div><label>Nom</label><input data-b="nom"></div><div><label>Prénom</label><input data-b="prenom"></div><div><label>Âge</label><input data-b="age"></div></div>
+    <div class="g2" style="grid-template-columns:1.7fr 1fr"><div><label>Race / type</label><input data-b="race"></div><div><label>Carrosserie</label><input data-b="caro"></div></div>
+    <div class="g3"><div><label>Niveau</label><input type="number" inputmode="numeric" data-b="lvl" data-t="n"></div><div><label>XP cumulés</label><input type="number" inputmode="numeric" data-b="xp" data-t="n"></div><div><label>Karma</label><input type="number" inputmode="numeric" data-b="karma" data-t="n"></div></div>
+    <div style="max-width:50%"><label>Capsules</label><input type="number" inputmode="numeric" data-b="caps" data-t="n"></div>
   </div>
-
-  <div class="card">
-    <h2>Attaque</h2>
-    <select id="wsel" style="width:100%;margin-bottom:6px"></select><div class="mut" id="wInfo"></div>
-    <div class="row"><div class="l">Difficulté / couvert<small>Modifie le jet de toucher</small></div>
-      <select id="mod"><option value="0">Normal</option><option value="20">Facile +20</option><option value="-20">À couvert / dur −20</option><option value="-40">Très dur −40</option></select></div>
-    <div class="row"><div class="l">DT de la cible<small>−3 % de dégâts par point</small></div><input type="number" id="tdt" inputmode="numeric" value="0"></div>
-    <div class="btns" style="margin-top:8px"><button id="atk" style="flex:2">⚔ Frapper</button><button class="sm" id="dmgOnly">Dégâts seuls</button></div>
-  </div>
-
-  <div class="card">
-    <h2>Capacités robot</h2>
-    <div class="row"><div class="l"><b>Turboréacteur</b><small>D12 · restant : <span id="turboLeft" class="warn"></span> / 2</small></div><button id="turbo">D12</button><button class="sm" id="turboReset">↺</button></div>
-    <div class="row"><div class="l"><b>Haine Robco</b><small>Produit Robco en vue : D6. Pair = tu te retiens (relance). Impair = insulte.</small></div><button id="haine">D6</button></div>
-    <details><summary>Table du turboréacteur</summary><ul><li>11-12 : raté</li><li>9-10 : direction aléatoire, 3 dégâts</li><li>7-8 : direction au choix, 3 dégâts</li><li>5-6 : 6 dégâts + renversé</li><li>1-4 : 6 dégâts + passe son tour</li></ul></details>
-    <details><summary>Rappels de tour</summary><ul><li>1 action + 1 déplacement court</li><li>Toucher : D100 sous Mains nues (−20 couvert)</li><li>Dégâts : D10 → 1-3 min · 4-7 moyen · 8-10 max, + bonus FOR</li><li>Critique : D100 ≤ ton % = dégâts max</li><li>À 0 PV : mourant, mort après 3 tours sans stabilisation</li><li>Eau : hors service tant qu'un allié ne réussit pas Réparation (3 tours)</li></ul></details>
-  </div>
-</section>
-
-<section class="tab" id="t-jets">
-  <div class="card">
-    <h2>Difficulté du jet</h2>
-    <div class="chips" id="diff"><button data-d="20">+20</button><button data-d="0" class="on">Normal</button><button data-d="-20">−20</button><button data-d="-40">−40</button><button data-d="10" title="aide d'un allié">Aide +10</button></div>
-    <div class="mut">Touche une compétence pour lancer le D100. 96-100 = échec critique.</div>
-  </div>
-  <div class="card"><h2>Compétences</h2><div id="skl"></div></div>
-  <div class="card"><h2>Attributs (D10)</h2><div id="attl"></div></div>
-  <div class="card"><h2>Dés libres</h2><div class="btns"><button data-die="4">D4</button><button data-die="6">D6</button><button data-die="8">D8</button><button data-die="10">D10</button><button data-die="12">D12</button><button data-die="20">D20</button><button data-die="100">D100</button></div></div>
-</section>
-
-<section class="tab" id="t-sac">
-  <div class="card">
-    <h2>Capsules</h2>
-    <div class="big"><span id="caps">0</span></div>
-    <div class="btns" style="margin-top:8px"><button class="red" data-cap="-10">−10</button><button class="red" data-cap="-1">−1</button><button data-cap="1">+1</button><button data-cap="10">+10</button><button data-cap="50">+50</button></div>
-    <div class="btns" style="margin-top:6px"><input type="number" id="capfree" inputmode="numeric" placeholder="montant"><button class="red sm" id="capSub">Dépenser</button><button class="sm" id="capAdd">Gagner</button></div>
-  </div>
-  <div class="card">
-    <h2>Équipement</h2>
-    <div class="row"><div class="l">Armes<small>Choisis l'arme active dans l'onglet Combat. Dégâts : min / moyen / max</small></div></div>
-    <select id="wsel2" style="width:100%;margin-bottom:6px"></select>
-    <div class="btns"><input type="text" id="wn" placeholder="Nom" style="flex:3"><select id="wsk" style="flex:3"></select></div>
-    <div class="btns" style="margin-top:6px"><input type="number" id="wa" inputmode="numeric"><input type="number" id="wb" inputmode="numeric"><input type="number" id="wc" inputmode="numeric"><input type="number" id="wx" inputmode="numeric" title="bonus fixe"></div>
-    <div class="mut">min · moyen · max · bonus fixe (le bonus de Force s'ajoute tout seul)</div>
-    <input type="text" id="we" placeholder="Effet / munitions" style="width:100%;margin-top:6px">
-    <div class="btns" style="margin:6px 0"><button class="sm" id="addw">+ Arme</button><button class="sm red" id="delw">Supprimer</button></div>
-    <div class="row"><div class="l">Armure</div><input type="text" id="an" placeholder="Nom" style="flex:2;width:100%"><div class="mut">DT</div><input type="number" id="adt" inputmode="numeric"></div>
-  </div>
-  <div class="card">
-    <h2>Inventaire</h2>
-    <div id="inv"></div>
-    <div class="btns" style="margin-top:8px"><input type="text" id="newit" placeholder="Nouvel objet" style="flex:3"><button id="addit" style="flex:1">+</button></div>
-  </div>
-  <div class="card"><h2>Notes</h2><textarea id="notes" placeholder="PNJ, quêtes, lieux, infos du MJ…"></textarea></div>
-</section>
-
-<section class="tab" id="t-perso">
-  <div class="card">
-    <h2>Niveau</h2>
-    <div class="row"><div class="l">Niveau</div><button class="sm" data-lv="-1">−</button><div class="v" id="lvl"></div><button class="sm" data-lv="1">+</button></div>
-    <div class="row"><div class="l">XP</div><input type="number" id="xp" inputmode="numeric"></div>
-    <div class="row"><div class="l">Karma</div><input type="number" id="karma" inputmode="numeric"></div>
-    <div class="row"><div class="l">Bonus de PV max<small>aptitudes, objets, ou ce que le MJ donne</small></div><input type="number" id="pvb" inputmode="numeric"></div>
-    <div class="btns" style="margin-top:8px"><button class="amb" id="lvlup">⬆ Monter de niveau (+1 niv, +10 pts, +2 PV)</button></div>
-    <div class="mut" style="margin-top:6px">PV max = 7 × END + 2 par niveau au-delà du 1er + bonus. Vérifie avec ton MJ si le gain diffère.</div>
-  </div>
-  <div class="card">
-    <h2>S.P.E.C.I.A.L</h2>
-    <div class="mut">Ajuste librement si le MJ te donne +1 quelque part.</div>
+  <div class="sec">
+    <div class="sh"><h2>S.P.E.C.I.A.L</h2><span>touche un attribut : D10</span></div>
+    <div class="th sp"><span>Attribut</span><span>Base</span><span>Bonus</span><span>Total</span></div>
     <div id="spl"></div>
   </div>
-  <div class="card">
-    <h2>Points de compétence</h2>
-    <div class="mut">Libres : <b id="ptLeft" class="warn"></b> · ★ = Tag (+15) · le champ « bonus » sert aux objets ou aptitudes.</div>
-    <div id="sked"></div>
+  <div class="sec">
+    <div class="sh"><h2>Bonus et malus</h2></div>
+    <label>Bonus commun / spécifique</label><textarea data-b="bon"></textarea>
+    <label style="margin-top:8px">Malus commun / spécifique</label><textarea data-b="mal"></textarea>
   </div>
-  <div class="card">
-    <h2>Sauvegarde</h2>
-    <div class="mut" id="saveInfo"></div>
-    <div class="btns" style="margin-top:8px"><button class="sm" id="exp">Copier la sauvegarde</button><button class="sm" id="imp">Restaurer</button><button class="sm red" id="reset">Réinitialiser</button></div>
-    <textarea id="box" placeholder="Colle ici une sauvegarde puis « Restaurer »" style="margin-top:8px"></textarea>
+</section>
+
+<!-- PAGE 2 : COMPÉTENCES -->
+<section class="tab" id="t2">
+  <div class="sec">
+    <div class="sh"><h2>Compétences</h2><span>points libres <b id="ptl" class="wa"></b> / <input id="ptt" type="number" inputmode="numeric" style="width:46px;padding:2px;display:inline-block"> · tags <b id="tgl" class="wa"></b>/3</span></div>
+    <div class="chips diff"></div>
+    <div class="th sk"><span>Tag</span><span>Compétence</span><span>Base</span><span>Points</span><span>Bonus</span><span>Total</span></div>
+    <div id="skl"></div>
+    <div class="mu" style="margin-top:6px">Total = 2 × attribut + ⌊CHN ÷ 2⌋ + 15 (tag) + points + bonus. D100 sous le total. 96-100 = échec critique.</div>
+  </div>
+  <div class="sec">
+    <div class="sh"><h2>Capacités de race</h2><span>dé · limite · restantes</span></div>
+    <div class="th race"><span>Capacité</span><span>Dé</span><span>Limite</span><span>Reste</span></div>
+    <div class="tr race"><div class="nm" id="turbo">Turboréacteur rechargeable<small>touche pour lancer · table ci-dessous</small></div><div class="bs">12</div><div class="bs">2/combat</div><input type="number" inputmode="numeric" data-b="turbo" data-t="n"></div>
+    <div class="tr race"><div class="nm" id="haine">Haine Robco<small>produit Robco en vue</small></div><div class="bs">6</div><div class="bs"></div><div></div></div>
+    <details style="margin-top:6px"><summary class="mu">Table du turboréacteur et Haine Robco</summary>
+      <div class="mu" style="margin-top:4px">D12 · 11-12 raté · 9-10 direction aléatoire, 3 dégâts · 7-8 direction au choix, 3 dégâts · 5-6 6 dégâts + renversé · 1-4 6 dégâts + passe son tour.<br>D6 Haine Robco : pair = tu te retiens (relance), impair = tu insultes.</div>
+    </details>
+  </div>
+</section>
+
+<!-- PAGE 3 : PV / ÉTAT / APTITUDES -->
+<section class="tab" id="t3">
+  <div class="sec">
+    <div class="sh"><h2>Composition, XP et statut</h2></div>
+    <label>PV actuels</label>
+    <div class="pvr"><input class="big" type="number" inputmode="numeric" data-b="pv" data-t="n"><span class="mx">/ <b id="pvm"></b></span></div>
+    <div class="bar"><i id="pvbar"></i></div>
+    <div class="pvr"><button class="red" data-pv="-5">−5</button><button class="red" data-pv="-1">−1</button><button data-pv="1">+1</button><button data-pv="5">+5</button></div>
+    <div id="dy" class="wa" style="margin-top:6px"></div>
+    <div class="g3" style="margin-top:10px">
+      <div><label>PV max</label><div class="tot" id="pvm2" style="text-align:left"></div><div class="mu">7 × END + 2/niveau</div></div>
+      <div><label>Bonus PV</label><input type="number" inputmode="numeric" data-b="pvb" data-t="n"></div>
+      <div><label>Critique</label><div class="tot" id="crit" style="text-align:left"></div><div class="mu">CHN × 2 %</div></div>
+    </div>
+    <div class="g2"><div><label>Radiations reçues</label><input type="number" inputmode="numeric" data-b="rad" data-t="n"></div><div class="mu" style="align-self:end">1 rad = 1 PV max bloqué</div></div>
+  </div>
+  <div class="sec">
+    <div class="sh"><h2>Armure · DT</h2></div>
+    <label>Nom de l'armure</label><input data-b="armor.n" style="margin-bottom:8px">
+    <div class="g3"><div><label>DT armure</label><input type="number" inputmode="numeric" data-b="armor.dt" data-t="n"></div><div><label>DT tenue</label><input type="number" inputmode="numeric" data-b="armor.tenue" data-t="n"></div><div><label>DT totale</label><div class="tot" id="dtt" style="text-align:left"></div></div></div>
+    <div class="mu" id="red" style="margin:-2px 0 8px"></div>
+    <label>Bonus DT</label><input data-b="armor.bonus" style="margin-bottom:8px">
+    <label>Résistances (poison, radiations, bonus)</label><input data-b="res">
+  </div>
+  <div class="sec">
+    <label>Bonus temporaires et nombre de tours</label><textarea data-b="tmp"></textarea>
+    <label style="margin-top:8px">Addictions et malus</label><textarea data-b="add"></textarea>
+  </div>
+  <div class="sec">
+    <div class="sh"><h2>Aptitudes et points de SPECIAL</h2><span>une aptitude tous les 2 niveaux</span></div>
+    <div id="apl"></div>
+    <div class="mu">+1 SPECIAL aux niveaux 4, 8, 12, 16 et 20 (maximum 10 par attribut).</div>
+  </div>
+  <div class="sec">
+    <div class="sh"><h2>Sauvegarde</h2></div>
+    <div class="mu">Les données restent sur ce téléphone. Copie la sauvegarde de temps en temps.</div>
+    <div class="g2" style="margin-top:8px"><button id="exp">Copier la sauvegarde</button><button id="imp">Restaurer</button></div>
+    <textarea id="box" placeholder="Colle ici une sauvegarde puis « Restaurer »"></textarea>
+    <button id="reset" class="red" style="margin-top:8px;width:100%">Réinitialiser la fiche</button>
+  </div>
+</section>
+
+<!-- PAGE 4 : ARMES + INVENTAIRE -->
+<section class="tab" id="t4">
+  <div class="sec">
+    <div class="sh"><h2>Armes</h2><span>touche « Frapper »</span></div>
+    <div class="chips diff"></div>
+    <div class="r2" style="margin-bottom:6px"><span class="mu">DT de la cible (−3 % de dégâts par point)</span><input type="number" inputmode="numeric" id="dtc" value="0"></div>
+    <div id="wl"></div>
+    <button id="addw" style="width:100%;margin-top:4px">+ Arme</button>
+  </div>
+  <div class="sec">
+    <div class="sh"><h2>Inventaire</h2></div>
+    <div id="il"></div>
+    <button id="addi" style="width:100%">+ Objet</button>
   </div>
 </section>
 
 <nav>
-  <button data-tab="combat" class="on">⚔<br>Combat</button>
-  <button data-tab="jets">🎲<br>Jets</button>
-  <button data-tab="sac">🎒<br>Sac</button>
-  <button data-tab="perso">👤<br>Perso</button>
+  <button data-tab="t1" class="on">Identité</button>
+  <button data-tab="t2">Compétences</button>
+  <button data-tab="t3">État</button>
+  <button data-tab="t4">Sac</button>
 </nav>
 
 <script>
-var ATT=[["FOR","Force"],["PER","Perception"],["END","Endurance"],["CHA","Charisme"],["INT","Intelligence"],["AGI","Agilité"],["CHN","Chance"]];
+var ATT=[["FOR","Force","Armes de CaC"],["PER","Perception","Énergie · Crochetage · Explosif"],["END","Endurance","Mains nues · Lourdes · PV"],["CHA","Charisme","Discours · Troc"],["INT","Intelligence","Répar. · Soins · Sciences"],["AGI","Agilité","Légères · Jet · Discr. · Vol"],["CHN","Chance","Critique · +1 / 2 pts partout"]];
 var SK=[["Armes légères","AGI"],["Armes lourdes","END"],["Armes de CaC","FOR"],["Armes de jet","AGI"],["Mains nues","END"],["Armes à énergie","PER"],["Discours","CHA"],["Discrétion","AGI"],["Vol à la tire","AGI"],["Explosif","PER"],["Réparation","INT"],["Premiers secours","INT"],["Docteur","INT"],["Crochetage","PER"],["Troc","CHA"],["Sciences","INT"]];
-var DEF={nom:"Mister Handy (Rø Pø)",lvl:2,xp:895,karma:0,sp:{FOR:6,PER:3,END:7,CHA:3,INT:5,AGI:5,CHN:6},spb:{CHA:1},
- tags:{"Mains nues":1,"Discours":1,"Explosif":1},pts:{"Mains nues":6,"Discours":14},bonus:{"Armes de CaC":5,"Mains nues":5,"Explosif":5,"Discours":10},extraPts:10,pvb:0,
- pv:30,dying:0,turbo:2,caps:279,items:[{n:"Kit de réparation",q:1},{n:"Nuisette sexy (+10 Discours, +1 CHA)",q:1},{n:"Mine",q:1},{n:"Grenade nuka",q:1}],
- ws:[{n:"Clef de mécano",sk:"Armes de CaC",a:4,b:5,c:6,x:0,e:"20 % de chance (1/combat)"},{n:"Couteau de combat",sk:"Armes de CaC",a:5,b:7,c:10,x:0,e:""},{n:"Mains nues",sk:"Mains nues",a:0,b:0,c:0,x:0,e:"dégâts à régler"}],wi:0,
- a:{n:"Tenue en cuir",dt:4},notes:"Aptitude niv. 2 : Ligue junior\nBonus DT : 4 + 5 contre armes légères (à confirmer)",v:2};
-var S=clone(DEF),diff=0,uid=null,docRef=null,tSave=null;
+var DEF={v:3,nom:"Rø",prenom:"Pø",age:"",race:"Robot – Mister Handy",caro:"",lvl:2,xp:895,karma:0,caps:279,
+ sp:{FOR:6,PER:3,END:7,CHA:3,INT:5,AGI:5,CHN:6},spb:{CHA:1},
+ tags:{"Mains nues":1,"Discours":1,"Explosif":1},pts:{"Mains nues":6,"Discours":14},bonus:{"Armes de CaC":5,"Mains nues":5,"Explosif":5,"Discours":10},extraPts:10,
+ bon:"Supériorité mécanique : résistance feu, poison, givre · vision nocturne",mal:"Pas de soins organiques (Stimpak, drogues) · hors service dans l'eau",
+ turbo:2,pv:30,pvb:0,rad:0,dying:0,armor:{n:"Tenue en cuir",dt:4,tenue:0,bonus:"4 + 5 armes légères"},res:"Immunisé poison / feu / givre",tmp:"",add:"",
+ apt:{"2":{n:"Ligue junior",s:""}},
+ ws:[{n:"Clef de mécano",sk:"Armes de CaC",a:4,c:6,e:"+1 Force · 20 % de chance (1/combat)"},{n:"Couteau de combat",sk:"Armes de CaC",a:5,c:10,e:"+1 Force"}],
+ items:[{n:"Kit de réparation",q:1,d:""},{n:"Nuisette sexy",q:1,d:"+10 Discours, +1 Charisme"},{n:"Mine",q:1,d:""},{n:"Grenade nuka",q:1,d:""}]};
+var S=clone(DEF),diff=0;
 function clone(o){return JSON.parse(JSON.stringify(o));}
 function $(i){return document.getElementById(i);}
 function d(n){return Math.floor(Math.random()*n)+1;}
+function num(v){var n=parseInt(v,10);return isNaN(n)?0:n;}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function show(h){$("roll").innerHTML=h;}
+function eff(k){return S.sp[k]+((S.spb&&S.spb[k])||0);}
+function pvMax(){return 7*eff("END")+2*(S.lvl-1)+S.pvb;}
+function crit(){return 2*eff("CHN");}
+function forB(){return eff("FOR")>=6?1:0;}
+function skill(n){return SK.filter(function(s){return s[0]===n;})[0];}
+function base(sk){return 2*eff(sk[1])+Math.floor(eff("CHN")/2);}
+function total(sk){return Math.min(100,Math.max(0,base(sk)+(S.tags[sk[0]]?15:0)+(S.pts[sk[0]]||0)+(S.bonus[sk[0]]||0)));}
+function dtTot(){return S.armor.dt+S.armor.tenue;}
+function merge(o){var n=clone(DEF);for(var k in o){if(o.hasOwnProperty(k))n[k]=o[k];}return n;}
+
+/* ---- sauvegarde ---- */
+function save(){try{localStorage.setItem("handy-sheet",JSON.stringify(S));$("sync").textContent="sauvegardé";}catch(e){$("sync").textContent="⚠ non sauvegardé";}}
+function load(){try{var s=localStorage.getItem("handy-sheet");if(s){var o=JSON.parse(s);S=(o.v||1)<DEF.v?clone(DEF):merge(o);}}catch(e){}}
+
+/* ---- accès par chemin ---- */
+function getP(p){var o=S,k=p.split(".");for(var i=0;i<k.length;i++){if(o==null)return "";o=o[k[i]];}return o==null?"":o;}
+function setP(p,v){var o=S,k=p.split(".");for(var i=0;i<k.length-1;i++){if(o[k[i]]==null)o[k[i]]={};o=o[k[i]];}o[k[k.length-1]]=v;}
+
+/* ---- construction ---- */
+function build(){
+  var h="";
+  ATT.forEach(function(a){h+='<div class="tr sp"><div class="nm" data-att="'+a[0]+'">'+a[1]+' <b>'+a[0]+'</b><small>'+a[2]+'</small></div><input type="number" inputmode="numeric" data-b="sp.'+a[0]+'" data-t="n"><input type="number" inputmode="numeric" data-b="spb.'+a[0]+'" data-t="n"><div class="tot" data-spt="'+a[0]+'"></div></div>';});
+  $("spl").innerHTML=h;
+  h="";
+  SK.forEach(function(k){var n=k[0];h+='<div class="tr sk"><button class="tg" data-tag="'+n+'"></button><div class="nm" data-sk="'+n+'">'+n+'<small>'+k[1]+'</small></div><div class="bs" data-skb="'+n+'"></div><input type="number" inputmode="numeric" data-b="pts.'+n+'" data-t="n"><input type="number" inputmode="numeric" data-b="bonus.'+n+'" data-t="n"><div class="tot" data-skt="'+n+'"></div></div>';});
+  $("skl").innerHTML=h;
+  h="";
+  for(var l=2;l<=20;l+=2){h+='<div class="ap"><b>'+l+'</b><input data-b="apt.'+l+'.n" placeholder="Aptitude"><input data-b="apt.'+l+'.s" placeholder="+1 SPECIAL"></div>';}
+  $("apl").innerHTML=h;
+  var dh='<button data-d="20">+20</button><button data-d="0" class="on">Normal</button><button data-d="-20">−20</button><button data-d="-40">−40</button><button data-d="10">Aide +10</button>';
+  document.querySelectorAll(".diff").forEach(function(e){e.innerHTML=dh;});
+  lists();
+}
+function lists(){
+  var h="";
+  S.ws.forEach(function(w,i){
+    var so="";SK.forEach(function(k){so+='<option'+(k[0]===w.sk?" selected":"")+'>'+k[0]+'</option>';});
+    h+='<div class="wp"><div class="wrow"><input data-b="ws.'+i+'.n" placeholder="Arme"><select data-b="ws.'+i+'.sk">'+so+'</select></div>'+
+    '<div class="wd"><span class="mu">Dégâts (min – max)</span><input type="number" inputmode="numeric" data-b="ws.'+i+'.a" data-t="n"><input type="number" inputmode="numeric" data-b="ws.'+i+'.c" data-t="n"></div>'+
+    '<input data-b="ws.'+i+'.e" placeholder="Effet / munitions" style="margin-bottom:6px">'+
+    '<div class="wrow"><button data-strike="'+i+'" style="color:var(--g);border-color:var(--g)">⚔ Frapper <span class="mu" data-wt="'+i+'"></span></button><button data-delw="'+i+'" class="red">Supprimer</button></div></div>';});
+  $("wl").innerHTML=h;
+  h="";
+  S.items.forEach(function(it,i){h+='<div class="it"><input data-b="items.'+i+'.n" placeholder="Objet"><input type="number" inputmode="numeric" data-b="items.'+i+'.q" data-t="n"><button data-deli="'+i+'" class="red" style="padding:0">✕</button><input data-b="items.'+i+'.d" placeholder="Description"></div>';});
+  $("il").innerHTML=h;
+  fill();calc();
+}
+function fill(){
+  document.querySelectorAll("[data-b]").forEach(function(e){
+    if(document.activeElement===e)return;
+    var v=getP(e.dataset.b);
+    if(e.tagName==="SELECT"){e.value=v;}else{e.value=(e.dataset.t==="n"&&(v===""||v==null))?"":v;}
+  });
+}
+function calc(){
+  ATT.forEach(function(a){var e=document.querySelector('[data-spt="'+a[0]+'"]');if(e)e.textContent=eff(a[0]);});
+  var used=0,tg=0;
+  SK.forEach(function(k){var n=k[0];
+    document.querySelector('[data-skb="'+n+'"]').textContent=base(k);
+    document.querySelector('[data-skt="'+n+'"]').textContent=total(k);
+    var b=document.querySelector('[data-tag="'+n+'"]');b.textContent=S.tags[n]?"✕":"";b.classList.toggle("on",!!S.tags[n]);
+    used+=S.pts[n]||0;if(S.tags[n])tg++;});
+  $("ptl").textContent=20+S.extraPts-used;$("ptl").className=(20+S.extraPts-used)<0?"ko":"wa";
+  if(document.activeElement!==$("ptt"))$("ptt").value=20+S.extraPts;
+  $("tgl").textContent=3-tg;
+  var m=pvMax();$("pvm").textContent=m;$("pvm2").textContent=m;$("crit").textContent=crit()+" %";
+  var p=Math.max(0,Math.min(100,100*S.pv/m));$("pvbar").style.width=p+"%";$("pvbar").style.background=p<25?"var(--r)":p<50?"var(--a)":"#3fae66";
+  $("dtt").textContent=dtTot();$("red").textContent="réduit les dégâts de "+Math.min(100,3*dtTot())+" %";
+  $("dy").innerHTML=S.pv<=0?"<b class='ko'>MOURANT</b> · tours écoulés "+S.dying+"/3 <button data-dy='1' style='min-height:30px;padding:2px 10px'>+1</button> <button data-dy='-1' style='min-height:30px;padding:2px 10px'>−1</button>":"";
+  S.ws.forEach(function(w,i){var e=document.querySelector('[data-wt="'+i+'"]');if(e)e.textContent="("+total(skill(w.sk))+")";});
+}
+
+/* ---- dés avec animation ---- */
 var rollT=null;
 function roll(sides,val,html){
   var box=$("dieBox"),el=$("dice"),n=0,tot=16;
   clearTimeout(rollT);
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches){show(html);return;}
   box.className="die";box.querySelector("span").textContent="D"+sides;el.className="on";
-  show("<span class='mut'>Lancer en cours…</span>");
+  show("<span class='mu'>Lancer en cours…</span>");
   (function step(){
     n++;
-    if(n>=tot){
-      box.className="die done";box.querySelector("b").textContent=val;
-      rollT=setTimeout(function(){el.className="";show(html);},850);return;
-    }
+    if(n>=tot){box.className="die done";box.querySelector("b").textContent=val;rollT=setTimeout(function(){el.className="";show(html);},850);return;}
     box.querySelector("b").textContent=d(sides);
     rollT=setTimeout(step,50+n*9);
   })();
 }
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-function num(v){var n=parseInt(v,10);return isNaN(n)?0:n;}
-function eff(k){return S.sp[k]+((S.spb&&S.spb[k])||0);}
-function W(){return S.ws[S.wi]||S.ws[0];}
-function pvMax(){return 7*eff("END")+2*(S.lvl-1)+S.pvb;}
-function crit(){return 2*eff("CHN");}
-function forBonus(){return eff("FOR")>=6?1:0;}
-function base(sk){return 2*eff(sk[1])+Math.floor(eff("CHN")/2);}
-function total(sk){return Math.max(0,base(sk)+(S.tags[sk[0]]?15:0)+(S.pts[sk[0]]||0)+(S.bonus[sk[0]]||0));}
-function ptsUsed(){var t=0;SK.forEach(function(s){t+=S.pts[s[0]]||0;});return t;}
-function ptsLeft(){return 20+S.extraPts-ptsUsed();}
-function skill(n){return SK.filter(function(s){return s[0]===n;})[0];}
-
-/* ---------- sauvegarde ---------- */
-function setSync(t,c){var e=$("sync");e.textContent=t;e.className=c||"";}
-function localSave(){try{localStorage.setItem("handy-play",JSON.stringify(S));}catch(e){}}
-function save(){
-  localSave();
-  setSync("💾 sauvegardé","ok");
-}
-function merge(o){var n=clone(DEF);for(var k in o){if(o.hasOwnProperty(k))n[k]=o[k];}return n;}
-function load(){
-  try{var s=localStorage.getItem("handy-play");if(s){var o=JSON.parse(s);S=(o.v||1)<DEF.v?clone(DEF):merge(o);}}catch(e){}
-  render();setSync("💾 sauvegardé sur cet appareil","ok");
-  try{if(navigator.storage&&navigator.storage.persist){navigator.storage.persist();}}catch(e){}
-  try{if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}}catch(e){}
-}
-
-/* ---------- rendu ---------- */
-function render(){
-  if(S.pv===null||S.pv>pvMax()&&false){S.pv=pvMax();}
-  $("nom").value=S.nom;document.title=S.nom+" – Compagnon de jeu";
-  $("pv").textContent=S.pv;$("pvmax").textContent=pvMax();
-  var p=Math.max(0,Math.min(100,100*S.pv/pvMax()));$("pvbarI").style.width=p+"%";
-  $("pvbarI").style.background=p<25?"var(--red)":p<50?"var(--amb)":"var(--g2)";
-  $("dying").innerHTML=S.pv<=0?"<b class='ko'>MOURANT</b> · tours écoulés : <b>"+S.dying+"</b> / 3 <button class='sm red' data-dy='1'>+1 tour</button> <button class='sm' data-dy='-1'>−1</button><br><span class='mut'>Mort au 3e tour sans stabilisation (Réparation d'un allié).</span>":"";
-  wRender();
-  $("turboLeft").textContent=S.turbo;
-  var h="";SK.forEach(function(sk){h+='<div class="row" data-sk="'+sk[0]+'" style="cursor:pointer"><div class="l">'+sk[0]+(S.tags[sk[0]]?" ★":"")+'<small>'+sk[1]+'</small></div><div class="v" style="font-size:22px">'+total(sk)+'</div></div>';});$("skl").innerHTML=h;
-  h="";ATT.forEach(function(a){h+='<div class="row" data-att="'+a[0]+'" style="cursor:pointer"><div class="l">'+a[1]+' <small style="display:inline">'+a[0]+'</small></div><div class="v" style="font-size:22px">'+eff(a[0])+'</div></div>';});$("attl").innerHTML=h;
-  $("caps").textContent=S.caps;
-  $("an").value=S.a.n;$("adt").value=S.a.dt;wFields();
-  h="";S.items.forEach(function(it,i){h+='<div class="row"><div class="l">'+esc(it.n)+'</div><button class="sm" data-q="'+i+'" data-d="-1">−</button><div class="v">'+it.q+'</div><button class="sm" data-q="'+i+'" data-d="1">+</button><button class="sm red" data-rm="'+i+'">✕</button></div>';});
-  $("inv").innerHTML=h||'<div class="mut">Sac vide.</div>';
-  if(document.activeElement!==$("notes"))$("notes").value=S.notes;
-  $("lvl").textContent=S.lvl;$("xp").value=S.xp;$("karma").value=S.karma;$("pvb").value=S.pvb;
-  h="";ATT.forEach(function(a){h+='<div class="row"><div class="l">'+a[1]+' '+a[0]+'</div><button class="sm" data-sp="'+a[0]+'" data-d="-1">−</button><div class="v">'+S.sp[a[0]]+'</div><button class="sm" data-sp="'+a[0]+'" data-d="1">+</button><div class="mut" style="margin-left:6px">bonus</div><button class="sm" data-spb="'+a[0]+'" data-d="-1">−</button><div class="v" style="min-width:24px">'+((S.spb&&S.spb[a[0]])||0)+'</div><button class="sm" data-spb="'+a[0]+'" data-d="1">+</button></div>';});$("spl").innerHTML=h;
-  $("ptLeft").textContent=ptsLeft();$("ptLeft").className=ptsLeft()<0?"ko":"warn";
-  h="";SK.forEach(function(sk){var n=sk[0];h+='<div class="row"><button class="tag'+(S.tags[n]?" on":"")+'" data-tag="'+n+'">★</button><div class="l">'+n+'<small>base '+base(sk)+' · pts '+(S.pts[n]||0)+' · = '+total(sk)+'</small></div><button class="sm" data-pt="'+n+'" data-d="-1">−</button><div class="v">'+(S.pts[n]||0)+'</div><button class="sm" data-pt="'+n+'" data-d="1">+</button><input type="number" inputmode="numeric" data-bn="'+n+'" value="'+(S.bonus[n]||0)+'" style="width:52px" title="bonus"></div>';});$("sked").innerHTML=h;
-  $("saveInfo").textContent="Les données sont enregistrées sur ce téléphone. Fais « Copier la sauvegarde » de temps en temps et garde le texte dans tes notes.";
-}
-
-/* ---------- actions ---------- */
-function setPv(v){S.pv=Math.min(pvMax(),v);if(S.pv<=0){S.pv=Math.max(S.pv,-99);}if(S.pv>0)S.dying=0;save();render();}
-function wRender(){
-  var w=W(),sel=$("wsel"),h="";
-  S.ws.forEach(function(x,i){h+='<option value="'+i+'"'+(i===S.wi?" selected":"")+'>'+esc(x.n)+'</option>';});
-  sel.innerHTML=h;
-  $("wInfo").innerHTML=esc(w.n)+" · "+w.a+" / "+w.b+" / "+w.c+" +"+(forBonus()+w.x)+" · toucher : "+w.sk+" <b>"+total(skill(w.sk))+"</b> · crit <b>"+crit()+" %</b>"+(w.e?"<br>Effet : "+esc(w.e):"");
-}
-function wFields(){
-  var w=W(),h="",h2="";
-  S.ws.forEach(function(x,i){h+='<option value="'+i+'"'+(i===S.wi?" selected":"")+'>'+esc(x.n)+'</option>';});
-  if(document.activeElement!==$("wn")){$("wn").value=w.n;}
-  $("wsel2").innerHTML=h;
-  SK.forEach(function(k){h2+='<option'+(k[0]===w.sk?" selected":"")+'>'+k[0]+'</option>';});$("wsk").innerHTML=h2;
-  $("wa").value=w.a;$("wb").value=w.b;$("wc").value=w.c;$("wx").value=w.x;
-  if(document.activeElement!==$("we")){$("we").value=w.e||"";}
-}
-function dmgRoll(){
-  var w=W(),r=d(10),lvl=r<=3?"a":r<=7?"b":"c",name=r<=3?"min":r<=7?"moyen":"max";
-  return {r:r,base:w[lvl],name:name,bonus:forBonus()+w.x};
-}
-function applyDmg(rl,isCrit){
-  var raw=(isCrit?W().c:rl.base)+rl.bonus,dt=num($("tdt").value);
-  var fin=Math.max(0,Math.round(raw*(1-0.03*dt)));
-  return {raw:raw,dt:dt,fin:fin};
-}
-function attack(){
-  var w=W(),sk=skill(w.sk),t=total(sk)+num($("mod").value),r=d(100);
-  if(r>=96){roll(100,r,"<b>"+w.sk+"</b> D100 = <b class='ko'>"+r+"</b> · <span class='ko'>ÉCHEC CRITIQUE</span> (cible "+t+")");return;}
-  if(r>t){roll(100,r,"<b>"+esc(w.n)+"</b> D100 = <b class='ko'>"+r+"</b> (sous "+t+") → <span class='ko'>RATÉ</span>");return;}
-  var c=d(100)<=crit(),rl=dmgRoll(),a=applyDmg(rl,c);
-  roll(100,r,"<b>"+esc(w.n)+"</b> D100 = <b class='ok'>"+r+"</b> (sous "+t+") → <span class='ok'>TOUCHÉ</span><br>"+(c?"<b class='warn'>CRITIQUE !</b> dégâts max "+w.c:"D10 = "+rl.r+" ("+rl.name+") "+rl.base)+" +"+rl.bonus+" = "+a.raw+(a.dt?" · DT "+a.dt+" → ":" → ")+"<b class='ok' style='font-size:20px'>"+a.fin+" dégâts</b>"+(w.e?"<br><small>Effet : "+esc(w.e)+"</small>":""));
-}
-function dmgOnly(){var c=d(100)<=crit(),rl=dmgRoll(),a=applyDmg(rl,c);roll(10,rl.r,(c?"<b class='warn'>CRITIQUE</b> ":"")+"D10 = "+rl.r+" ("+rl.name+") → "+(c?W().c:rl.base)+" +"+rl.bonus+" = "+a.raw+(a.dt?" · DT "+a.dt:"")+" → <b class='ok' style='font-size:20px'>"+a.fin+" dégâts</b>");}
-function rollSk(n){
-  var sk=skill(n),t=total(sk)+diff,r=d(100);
+function rollSk(n){var sk=skill(n),t=total(sk)+diff,r=d(100);
   var res=r>=96?"<span class='ko'>ÉCHEC CRITIQUE</span>":r<=t?"<span class='ok'>RÉUSSI</span>":"<span class='ko'>RATÉ</span>";
-  roll(100,r,"<b>"+n+"</b> D100 = <b>"+r+"</b> (sous "+t+(diff?", mod "+(diff>0?"+":"")+diff:"")+") → "+res);
+  roll(100,r,"<b>"+n+"</b> D100 = <b>"+r+"</b> (sous "+t+(diff?", mod "+(diff>0?"+":"")+diff:"")+") → "+res);}
+function rollAtt(a){var m=diff>=20?2:diff<=-40?-4:diff<=-20?-2:0,t=Math.max(1,eff(a)+m),r=d(10);
+  roll(10,r,"<b>"+a+"</b> D10 = <b>"+r+"</b> (sous "+t+") → "+(r<=t?"<span class='ok'>RÉUSSI</span>":"<span class='ko'>RATÉ</span>"));}
+function strike(i){
+  var w=S.ws[i],sk=skill(w.sk),t=total(sk)+diff,r=d(100),dt=num($("dtc").value);
+  if(r>=96){roll(100,r,"<b>"+esc(w.n)+"</b> D100 = <b class='ko'>"+r+"</b> · <span class='ko'>ÉCHEC CRITIQUE</span>");return;}
+  if(r>t){roll(100,r,"<b>"+esc(w.n)+"</b> D100 = <b class='ko'>"+r+"</b> (sous "+t+") → <span class='ko'>RATÉ</span>");return;}
+  var c=d(100)<=crit(),dr=d(10),mid=Math.floor((w.a+w.c)/2),bs=dr<=3?w.a:dr<=7?mid:w.c,raw=(c?w.c:bs)+forB(),fin=Math.max(0,Math.round(raw*(1-0.03*dt)));
+  roll(100,r,"<b>"+esc(w.n)+"</b> D100 = <b class='ok'>"+r+"</b> (sous "+t+") → <span class='ok'>TOUCHÉ</span><br>"+(c?"<b class='wa'>CRITIQUE</b> dégâts max "+w.c:"D10 = "+dr+" → "+bs)+" +"+forB()+(dt?" · DT "+dt:"")+" → <b class='ok' style='font-size:20px'>"+fin+" dégâts</b>"+(w.e?"<br><span class='mu'>"+esc(w.e)+"</span>":""));
 }
-function rollAtt(a){
-  var m=diff>0?(diff>=20?2:0):diff<=-40?-4:diff<=-20?-2:0,t=Math.max(1,eff(a)+m),r=d(10);
-  roll(10,r,"<b>"+a+"</b> D10 = <b>"+r+"</b> (sous "+t+") → "+(r<=t?"<span class='ok'>RÉUSSI</span>":"<span class='ko'>RATÉ</span>"));
-}
-document.addEventListener("click",function(e){
-  var t=e.target.closest("[data-pv],[data-dy],[data-sk],[data-att],[data-die],[data-cap],[data-q],[data-rm],[data-sp],[data-spb],[data-pt],[data-tag],[data-lv],[data-tab],#diff button");
-  if(!t)return;
-  if(t.dataset.tab){document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on");});$("t-"+t.dataset.tab).classList.add("on");document.querySelectorAll("nav button").forEach(function(x){x.classList.toggle("on",x===t);});window.scrollTo(0,0);return;}
-  if(t.parentNode.id==="diff"){diff=num(t.dataset.d);document.querySelectorAll("#diff button").forEach(function(x){x.classList.toggle("on",x===t);});return;}
-  if(t.dataset.pv){setPv(S.pv+num(t.dataset.pv));return;}
-  if(t.dataset.dy){S.dying=Math.max(0,Math.min(3,S.dying+num(t.dataset.dy)));save();render();if(S.dying>=3)show("<b class='ko'>3 tours écoulés : Handy est détruit sans stabilisation.</b>");return;}
-  if(t.dataset.sk){rollSk(t.dataset.sk);return;}
-  if(t.dataset.att){rollAtt(t.dataset.att);return;}
-  if(t.dataset.die){var n=num(t.dataset.die),v=d(n);roll(n,v,"D"+n+" = <b style='font-size:22px'>"+v+"</b>");return;}
-  if(t.dataset.cap){S.caps=Math.max(0,S.caps+num(t.dataset.cap));save();render();return;}
-  if(t.dataset.q!==undefined){var it=S.items[num(t.dataset.q)];it.q=Math.max(0,it.q+num(t.dataset.d));save();render();return;}
-  if(t.dataset.rm!==undefined){S.items.splice(num(t.dataset.rm),1);save();render();return;}
-  if(t.dataset.spb){var kb=t.dataset.spb;S.spb=S.spb||{};S.spb[kb]=(S.spb[kb]||0)+num(t.dataset.d);S.pv=Math.min(S.pv,pvMax());save();render();return;}
-  if(t.dataset.sp){var k=t.dataset.sp,v=S.sp[k]+num(t.dataset.d);if(v>=1&&v<=10)S.sp[k]=v;if(k==="END")S.pv=Math.min(S.pv,pvMax());save();render();return;}
-  if(t.dataset.pt){var n2=t.dataset.pt,v2=(S.pts[n2]||0)+num(t.dataset.d);if(v2>=0)S.pts[n2]=v2;save();render();return;}
-  if(t.dataset.tag){var n3=t.dataset.tag;if(S.tags[n3])delete S.tags[n3];else S.tags[n3]=1;save();render();return;}
-  if(t.dataset.lv){S.lvl=Math.max(1,S.lvl+num(t.dataset.lv));S.pv=Math.min(S.pv,pvMax());save();render();return;}
+
+/* ---- événements ---- */
+document.addEventListener("input",function(e){
+  var t=e.target;
+  if(t.id==="ptt"){S.extraPts=num(t.value)-20;save();calc();return;}
+  if(!t.dataset||!t.dataset.b)return;
+  setP(t.dataset.b,t.dataset.t==="n"?num(t.value):t.value);
+  save();calc();
 });
-$("pvDmg").onclick=function(){var v=num($("pvfree").value);if(v>0){setPv(S.pv-v);$("pvfree").value="";}};
-$("pvHeal").onclick=function(){var v=num($("pvfree").value);if(v>0){setPv(S.pv+v);$("pvfree").value="";}};
-$("shortRest").onclick=function(){setPv(S.pv+Math.ceil(pvMax()*0.25));show("Repos court : +25 % des PV max.");};
-$("longRest").onclick=function(){S.dying=0;setPv(pvMax());show("Repos long : PV au maximum.");};
-$("atk").onclick=attack;$("dmgOnly").onclick=dmgOnly;
-$("turbo").onclick=function(){
-  if(S.turbo<=0){show("<span class='ko'>Plus de turboréacteur ce combat.</span>");return;}
-  S.turbo--;var r=d(12),m;
-  if(r>=11)m="<span class='ko'>Raté.</span>";else if(r>=9)m="Direction aléatoire, <b>3 dégâts</b> à qui est devant.";else if(r>=7)m="Direction au choix, <b>3 dégâts</b>.";else if(r>=5)m="Direction au choix, <b>6 dégâts</b> et cible <b>renversée</b>.";else m="Direction au choix, <b>6 dégâts</b> et la cible <b>passe son tour</b>.";
-  roll(12,r,"<b>Turbo</b> D12 = <b>"+r+"</b><br>"+m);save();render();};
-$("turboReset").onclick=function(){S.turbo=2;save();render();show("Turbo rechargé : 2 utilisations.");};
-$("haine").onclick=function(){var r=d(6);roll(6,r,"<b>Haine Robco</b> D6 = <b>"+r+"</b> → "+(r%2===0?"pair : tu te retiens, relance.":"impair : tu insultes (ou tu attaques si c'est le 1er jet, selon ton MJ)."));};
-$("capAdd").onclick=function(){var v=num($("capfree").value);if(v>0){S.caps+=v;$("capfree").value="";save();render();}};
-$("capSub").onclick=function(){var v=num($("capfree").value);if(v>0){S.caps=Math.max(0,S.caps-v);$("capfree").value="";save();render();}};
-$("addit").onclick=function(){var n=$("newit").value.trim();if(n){S.items.push({n:n,q:1});$("newit").value="";save();render();}};
-$("lvlup").onclick=function(){S.lvl++;S.extraPts+=10;S.pv=Math.min(pvMax(),S.pv+2);save();render();show("<b>Niveau "+S.lvl+"</b> : +10 points de compétence à placer (onglet Perso), PV max "+pvMax()+".");};
-["wn","wa","wb","wc","wx","we","wsk"].forEach(function(id){$(id).addEventListener("input",function(){
-  var w=W();w.n=$("wn").value;w.a=num($("wa").value);w.b=num($("wb").value);w.c=num($("wc").value);w.x=num($("wx").value);w.e=$("we").value;w.sk=$("wsk").value;save();wRender();});});
-["an","adt"].forEach(function(id){$(id).addEventListener("input",function(){S.a.n=$("an").value;S.a.dt=num($("adt").value);save();});});
-$("wsel").onchange=function(){S.wi=num($("wsel").value);save();render();};
-$("wsel2").onchange=function(){S.wi=num($("wsel2").value);save();render();};
-$("addw").onclick=function(){S.ws.push({n:"Nouvelle arme",sk:"Armes de CaC",a:1,b:2,c:3,x:0,e:""});S.wi=S.ws.length-1;save();render();};
-$("delw").onclick=function(){if(S.ws.length>1){S.ws.splice(S.wi,1);S.wi=0;save();render();}};
-$("nom").addEventListener("input",function(e){S.nom=e.target.value;save();});
-$("notes").addEventListener("input",function(e){S.notes=e.target.value;save();});
-$("xp").addEventListener("change",function(e){S.xp=num(e.target.value);save();});
-$("karma").addEventListener("change",function(e){S.karma=num(e.target.value);save();});
-$("pvb").addEventListener("change",function(e){S.pvb=num(e.target.value);save();render();});
-document.addEventListener("change",function(e){if(e.target.dataset&&e.target.dataset.bn){S.bonus[e.target.dataset.bn]=num(e.target.value);save();render();}});
-$("exp").onclick=function(){var s=JSON.stringify(S);$("box").value=s;try{navigator.clipboard.writeText(s).then(function(){show("Sauvegarde copiée.");},function(){show("Copie refusée : sélectionne le texte dans la zone.");});}catch(e){show("Sélectionne le texte dans la zone.");}};
-$("imp").onclick=function(){try{S=merge(JSON.parse($("box").value));save();render();show("Sauvegarde restaurée.");}catch(e){show("<span class='ko'>Texte invalide.</span>");}};
-$("reset").onclick=function(){if($("reset").dataset.s){S=clone(DEF);S.pv=null;save();render();delete $("reset").dataset.s;$("reset").textContent="Réinitialiser";}else{$("reset").dataset.s="1";$("reset").textContent="Confirmer ?";setTimeout(function(){delete $("reset").dataset.s;$("reset").textContent="Réinitialiser";},4000);}};
-load();
+document.addEventListener("change",function(e){var t=e.target;if(t.tagName==="SELECT"&&t.dataset.b){setP(t.dataset.b,t.value);save();calc();}});
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-tab],[data-att],[data-sk],[data-tag],[data-pv],[data-dy],[data-strike],[data-delw],[data-deli],.diff button,#turbo,#haine,#addw,#addi,#exp,#imp,#reset");
+  if(!t)return;
+  if(t.dataset.tab){document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on");});$(t.dataset.tab).classList.add("on");document.querySelectorAll("nav button").forEach(function(x){x.classList.toggle("on",x===t);});window.scrollTo(0,0);return;}
+  if(t.parentNode.classList.contains("diff")){diff=num(t.dataset.d);document.querySelectorAll(".diff button").forEach(function(x){x.classList.toggle("on",num(x.dataset.d)===diff);});return;}
+  if(t.dataset.att){rollAtt(t.dataset.att);return;}
+  if(t.dataset.sk){rollSk(t.dataset.sk);return;}
+  if(t.dataset.tag){var n=t.dataset.tag;if(S.tags[n])delete S.tags[n];else S.tags[n]=1;save();calc();return;}
+  if(t.dataset.pv){S.pv=Math.min(pvMax(),S.pv+num(t.dataset.pv));if(S.pv>0)S.dying=0;save();fill();calc();return;}
+  if(t.dataset.dy){S.dying=Math.max(0,Math.min(3,S.dying+num(t.dataset.dy)));save();calc();if(S.dying>=3)show("<b class='ko'>3 tours écoulés sans stabilisation.</b>");return;}
+  if(t.dataset.strike!==undefined){strike(num(t.dataset.strike));return;}
+  if(t.dataset.delw!==undefined){S.ws.splice(num(t.dataset.delw),1);save();lists();return;}
+  if(t.dataset.deli!==undefined){S.items.splice(num(t.dataset.deli),1);save();lists();return;}
+  if(t.id==="addw"){S.ws.push({n:"",sk:"Armes de CaC",a:1,c:3,e:""});save();lists();return;}
+  if(t.id==="addi"){S.items.push({n:"",q:1,d:""});save();lists();return;}
+  if(t.id==="turbo"){
+    if(S.turbo<=0){show("<span class='ko'>Plus de turboréacteur ce combat.</span> Remets le compteur à 2 au prochain combat.");return;}
+    S.turbo--;save();fill();var r=d(12),m;
+    if(r>=11)m="<span class='ko'>Raté.</span>";else if(r>=9)m="Direction aléatoire, <b>3 dégâts</b> à qui est devant.";else if(r>=7)m="Direction au choix, <b>3 dégâts</b>.";else if(r>=5)m="Direction au choix, <b>6 dégâts</b>, cible <b>renversée</b>.";else m="Direction au choix, <b>6 dégâts</b>, la cible <b>passe son tour</b>.";
+    roll(12,r,"<b>Turbo</b> D12 = <b>"+r+"</b><br>"+m);return;}
+  if(t.id==="haine"){var r6=d(6);roll(6,r6,"<b>Haine Robco</b> D6 = <b>"+r6+"</b> → "+(r6%2===0?"pair : tu te retiens, relance.":"impair : tu insultes."));return;}
+  if(t.id==="exp"){var s=JSON.stringify(S);$("box").value=s;try{navigator.clipboard.writeText(s).then(function(){show("Sauvegarde copiée.");},function(){show("Sélectionne le texte dans la zone.");});}catch(x){show("Sélectionne le texte dans la zone.");}return;}
+  if(t.id==="imp"){try{S=merge(JSON.parse($("box").value));save();lists();show("Sauvegarde restaurée.");}catch(x){show("<span class='ko'>Texte invalide.</span>");}return;}
+  if(t.id==="reset"){if(t.dataset.s){S=clone(DEF);save();lists();delete t.dataset.s;t.textContent="Réinitialiser la fiche";}else{t.dataset.s="1";t.textContent="Confirmer ?";setTimeout(function(){delete t.dataset.s;t.textContent="Réinitialiser la fiche";},4000);}return;}
+});
+load();build();save();
+try{if(navigator.storage&&navigator.storage.persist){navigator.storage.persist();}}catch(e){}
+try{if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}}catch(e){}
 </script>
 </body>
 </html>
