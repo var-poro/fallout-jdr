@@ -238,3 +238,49 @@ export function cupFinish(label, cb) {
   cup.fin = { t0: performance.now(), q: cup.d.qFor(label), cb: cb, k: 0, done: false };
 }
 export function cupActive() { return !!cup; }
+
+var pl=null;
+export function playHome(canvas, sides, val, done) {
+  cupClose();
+  ensure(canvas);
+  if (pl) { cancelAnimationFrame(pl.raf); scene.remove(pl.root); disposeAll(pl.root); pl = null; }
+  var root = new Group(), dice = [];
+  if (sides === 100) {
+    var tens = val === 100 ? "00" : String(Math.floor(val / 10) * 10).padStart(2, "0");
+    var uni = String(val % 10);
+    var d1 = buildDie(10, "t", tens), d2 = buildDie(10, "u", uni);
+    d1.q = d1.qFor(tens); d2.q = d2.qFor(uni);
+    d1.base = new Vector3(-0.4, 0, 0); d2.base = new Vector3(0.4, 0, 0);
+    d1.grp.scale.setScalar(0.19); d2.grp.scale.setScalar(0.19);
+    dice.push(d1, d2);
+  } else {
+    var arr = Array.isArray(val) ? val : [val], N = arr.length, sc = (N > 1 ? Math.min(0.3, 0.9 / N) : 0.34) * (sides === 4 ? 0.6 : 1);
+    arr.forEach(function (v, i) {
+      var d = buildDie(sides, "n", String(v));
+      d.q = d.qFor(String(v)); d.base = new Vector3((i - (N - 1) / 2) * sc * (sides === 4 ? 4 : 2.6), 0, 0); d.grp.scale.setScalar(sc);
+      dice.push(d);
+    });
+  }
+  dice.forEach(function (dd) {
+    dd.axis = new Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize();
+    dd.A = (5 + Math.random() * 3) * Math.PI; dd.ph = Math.random() * 2;
+    root.add(dd.grp);
+  });
+  scene.add(root);
+  var t0 = performance.now(), D = 1700, qs = new Quaternion();
+  pl = { root: root, raf: null };
+  function frame(now) {
+    var t = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - t, 3);
+    dice.forEach(function (dd) {
+      qs.setFromAxisAngle(dd.axis, dd.A * (1 - e));
+      dd.grp.quaternion.copy(qs).multiply(dd.q);
+      dd.grp.position.copy(dd.base);
+      dd.grp.position.y += Math.abs(Math.sin((t + dd.ph * 0.05) * Math.PI * 3)) * 0.8 * Math.pow(1 - t, 1.5);
+    });
+    renderer.render(scene, camera);
+    if (t < 1) pl.raf = requestAnimationFrame(frame);
+    else { pl.raf = null; setTimeout(done, 400); }
+  }
+  pl.raf = requestAnimationFrame(frame);
+}
+export function homeStop() { if (pl) { if (pl.raf) cancelAnimationFrame(pl.raf); scene.remove(pl.root); disposeAll(pl.root); pl = null; if (renderer) renderer.clear(); } }

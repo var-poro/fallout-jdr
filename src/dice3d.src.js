@@ -1,5 +1,5 @@
-import {cupOpen,cupPush,cupClose,cupFinish} from "./cup.src.js";
-export {cupOpen,cupPush,cupClose,cupFinish};
+import {cupOpen,cupPush,cupClose,cupFinish,playHome,homeStop} from "./cup.src.js";
+export {cupOpen,cupPush,cupClose,cupFinish,playHome,homeStop};
 import DiceBox from "@3d-dice/dice-box-threejs";
 var box=null,busy=null,host=null;
 function init(el){
@@ -17,10 +17,19 @@ export function play(el,sides,val,done){
     }else if(sides===100){
       var u=val%10,t=Math.floor(val/10)%10*10;
       p=box.roll("1d100@"+t).then(function(){});
-      box.add&&box.add("1d10@"+(u===0?10:u));
+      setTimeout(function(){box.add("1d10@"+(u===0?10:u));},150);
     }else p=box.roll("1d"+sides+"@"+val);
     p.then(function(){setTimeout(end,500);}).catch(end);
     setTimeout(end,7000);
   }).catch(end);
 }
 export function stop(){try{box&&box.clearDice();}catch(e){}}
+
+export function playFree(el,sides,n,done){
+  var fin=false,end=function(v){if(fin)return;fin=true;done(v);};
+  init(el).then(function(){
+    box.roll(n+"d"+sides).then(function(r){var v=[];try{r.sets.forEach(function(s){s.rolls.forEach(function(x){v.push(x.value);});});}catch(e){}
+      setTimeout(function(){end(v);},500);}).catch(function(){end(null);});
+    setTimeout(function(){end(null);},9000);
+  }).catch(function(){end(null);});
+}
