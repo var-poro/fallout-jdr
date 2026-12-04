@@ -11,19 +11,16 @@ function mk(el,snd){
 function init(el){
   if(broken)return Promise.reject(new Error("broken"));
   if(initP)return initP;
-  box=mk(el,true);
-  initP=Promise.resolve().then(function(){return box.initialize();}).catch(function(e){
-    lastErr=String(e&&e.message||e);
-    try{el.innerHTML="";}catch(x){}
-    box=mk(el,false);
-    return Promise.resolve().then(function(){return box.initialize();});
-  }).catch(function(e){lastErr=String(e&&e.message||e);broken=true;box=null;throw e;});
+  box=mk(el,false);
+  initP=Promise.race([Promise.resolve().then(function(){return box.initialize();}),new Promise(function(_,rej){setTimeout(function(){rej(new Error("init timeout"));},3000);})])
+    .catch(function(e){lastErr=String(e&&e.message||e);broken=true;box=null;throw e;});
   return initP;
 }
 export function play(el,sides,val,done){
   var fin=false,end=function(ok){if(fin)return;fin=true;done(ok!==false);};
   var fail=function(){end(false);};
-  init(el).then(function(){
+  var wd=setTimeout(fail,8000);
+  init(el).then(function(){clearTimeout(wd);
     var p;
     if(sides===100&&Array.isArray(val))val=val[0];
     if(Array.isArray(val)){
