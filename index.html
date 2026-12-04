@@ -361,7 +361,11 @@ function roll(sides,val,html,vals){
       if((sides===4||sides===100)&&D3.playHome){
         $("gl").style.display="none";$("cupw").style.display="block";
         D3.playHome($("cv"),sides,vals?(sides===100?vals[0]:vals):val,function(){$("cupw").style.display="none";D3.homeStop();reveal(sides,val,html);},function(v){hit(v);});
-      }else D3.play($("gl"),sides,vals||val,function(){reveal(sides,val,html);});
+      }else D3.play($("gl"),sides,vals||val,function(ok){
+        if(ok===false&&D3.playHome){$("gl").style.display="none";$("cupw").style.display="block";
+          D3.playHome($("cv"),sides,vals?(sides===100?vals[0]:vals):val,function(){$("cupw").style.display="none";D3.homeStop();reveal(sides,val,html);},function(v){hit(v);});
+          return;}
+        reveal(sides,val,html);});
       return;
     }catch(e){D3=null;}
   }
