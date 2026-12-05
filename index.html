@@ -110,131 +110,146 @@ nav button.on{color:var(--g);background:#2a1a07}
 .die.done .dn{fill:var(--a)}
 @keyframes tumble{0%{transform:perspective(520px) rotateX(0) rotateY(0) rotateZ(0) translateY(0)}25%{transform:perspective(520px) rotateX(90deg) rotateY(60deg) rotateZ(40deg) translateY(-28px)}50%{transform:perspective(520px) rotateX(180deg) rotateY(160deg) rotateZ(120deg) translateY(0)}75%{transform:perspective(520px) rotateX(270deg) rotateY(240deg) rotateZ(220deg) translateY(-18px)}100%{transform:perspective(520px) rotateX(360deg) rotateY(360deg) rotateZ(360deg) translateY(0)}}
 @keyframes pop{0%{transform:scale(.8) rotate(-8deg)}60%{transform:scale(1.15) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
+
+/* ---- v2 : page unique ---- */
+:root{--mu:#cfa25e;--ln:#8a5a1c}
+html,body{text-shadow:none}
+.sh h2,.tot,.big,#hpv b,.strike,.tile b,.tile2 b{text-shadow:0 0 6px rgba(255,170,40,.45)}
+body::after{background:repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 1px,transparent 1px 4px);box-shadow:inset 0 0 60px rgba(0,0,0,.45)}
+.sec,button,input,select,textarea,.bar,.ab,#roll{border-radius:2px}
+input,select{background:transparent;border:0;border-bottom:1px solid var(--ln);border-radius:0}
+input:focus,select:focus{outline:0;border-bottom:2px solid var(--g);background:#2a1a07}
+textarea{border-style:dashed}
+input[readonly],textarea[readonly],select:disabled{border-color:transparent;background:transparent;opacity:1;color:var(--tx);-webkit-text-fill-color:var(--tx)}
+.tot{color:var(--g)}
+label,.th{font-size:12px;letter-spacing:.5px}
+.chips button{white-space:nowrap;font-size:13px;color:var(--tx)}
+body{padding-bottom:calc(env(safe-area-inset-bottom) + 90px)}
+.hsub{display:flex;align-items:center;gap:8px;margin-top:4px;min-height:28px}
+.hsub #hdy{flex:1;font-size:13px}.hsub #sync{font-size:11px}
+#lock{min-height:30px;padding:2px 10px;font-size:13px;margin-left:auto}
+body.edit #lock{background:var(--g);color:var(--bg);border-color:var(--g)}
+#hb.crit #hpv b{color:var(--r)}
+details.sec{scroll-margin-top:110px}
+details.sec>summary{list-style:none;cursor:pointer;margin-bottom:0;border-bottom:0;padding-bottom:0}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary h2::before{content:"▸ ";display:inline-block;width:1.1em}
+details.sec[open]>summary h2::before{content:"▾ "}
+details.sec[open]>summary{border-bottom:1px solid var(--ln);padding-bottom:5px;margin-bottom:8px}
+details.sub>summary{padding:8px 0}
+body:not(.edit) .ed{display:none!important}
+body.edit .pl{display:none!important}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tile,.tile2{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;padding:4px;background:var(--fd);border:1px solid var(--ln)}
+.tile span{font-size:12px;color:var(--mu);letter-spacing:1px}
+.tile b{font-size:26px;color:var(--g);line-height:1.1}
+.tiles2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tile2{flex-direction:row;justify-content:space-between;min-height:46px;padding:4px 10px;text-align:left}
+.tile2 span{font-size:13px;line-height:1.15}
+.tile2 b{font-size:20px;color:var(--g)}
+.tile2.tag{border-color:var(--g)}
+.tile2.tag span::before{content:"★ ";color:var(--g)}
+.tile:active,.tile2:active{background:#2a1a07}
+.ipl{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px dashed #44290d}
+.ipl:first-child{border-top:0}.ipl small{display:block;color:var(--mu);font-size:12px}
+#bb{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:544px;margin:auto;display:flex;gap:6px;z-index:5}
+#roll{position:static;flex:1;max-width:none;margin:0;border-color:var(--ln);cursor:pointer;max-height:30vh;overflow:auto}
+#dbtn{flex:0 0 64px;font-weight:700;color:var(--g);border-color:var(--g)}
+#roll span.ok,#roll span.ko,#hist span.ok,#hist span.ko{display:inline-block;padding:0 6px;font-weight:700;color:var(--bg);background:var(--g)}
+#roll span.ko,#hist span.ko{background:var(--r)}
+#hist{position:fixed;left:8px;right:8px;bottom:calc(70px + env(safe-area-inset-bottom));max-width:544px;margin:auto;max-height:55vh;overflow:auto;background:#140b03;border:1px solid var(--g);padding:8px 10px;z-index:6;font-size:14px;box-shadow:0 0 20px #000}
+#hist .hi{padding:6px 0;border-top:1px dashed #44290d}#hist .hi:first-of-type{border-top:0}
+#hist .hi time{color:var(--mu);font-size:12px;margin-right:6px}
+#t5{display:block;position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:auto;background:var(--pn);border-top:2px solid var(--g);padding:12px 12px calc(84px + env(safe-area-inset-bottom));z-index:7;transform:translateY(105%);transition:transform .25s;box-shadow:0 -10px 30px #000}
+#t5:not(.on){visibility:hidden;transition:transform .25s,visibility 0s .25s}#t5.on{transform:none}
+.tile2{gap:6px}
+#dice.on{pointer-events:auto}
 </style>
 </head>
 <body>
 <div id="dice"><div id="cupw"><canvas id="cv"></canvas></div><div id="gl"></div><div id="gn"></div><div class="die" id="dieBox"></div></div>
-<header id="hb"><div class="hp"><button class="red" data-pv="-5">−5</button><button class="red" data-pv="-1">−1</button><div id="hpv" data-tab="t3"><span>PV</span> <b id="hpn">0</b><span> / <i id="hpm" style="font-style:normal"></i></span></div><button data-pv="1">+1</button><button data-pv="5">+5</button></div><div class="bar"><i id="hbar"></i></div><div id="hdy" class="ko" style="font-size:13px;text-align:center"></div></header>
-<div id="roll" aria-live="polite">Touche un nom pour lancer le dé.</div>
+<header id="hb"><div class="hp"><button class="red" data-pv="-5">−5</button><button class="red" data-pv="-1">−1</button><div id="hpv" data-go="s-etat"><span>PV</span> <b id="hpn">0</b><span> / <i id="hpm" style="font-style:normal"></i></span></div><button data-pv="1">+1</button><button data-pv="5">+5</button></div><div class="bar"><i id="hbar"></i></div><div class="hsub"><span id="hdy" class="ko"></span><span id="sync" class="mu"></span><button id="lock">✎ Modifier</button></div></header>
 
-<!-- PAGE 1 : IDENTITÉ + SPECIAL -->
-<section class="tab on" id="t1">
-  <div class="sec">
-    <div class="sh"><h2>Identité</h2><span id="sync"></span></div>
-    <div class="g3"><div><label>Nom</label><input data-b="nom"></div><div><label>Prénom</label><input data-b="prenom"></div><div><label>Âge</label><input data-b="age"></div></div>
-    <div class="g2" style="grid-template-columns:1.7fr 1fr"><div><label>Race / type</label><input data-b="race"></div><div><label>Carrosserie</label><input data-b="caro"></div></div>
-    <div class="g3"><div><label>Niveau</label><input type="number" inputmode="numeric" data-b="lvl" data-t="n"></div><div><label>XP cumulés</label><input type="number" inputmode="numeric" data-b="xp" data-t="n"></div><div><label>Karma</label><input type="number" inputmode="numeric" data-b="karma" data-t="n"></div></div>
-    <div style="max-width:50%"><label><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-right:4px"><circle cx="12" cy="12" r="10.6" fill="none" stroke="#ffe08a" stroke-width="2.2" stroke-dasharray="2.5 1.01"/><circle cx="12" cy="12" r="9.4" fill="#ffe08a"/><circle cx="12" cy="12" r="7.3" fill="#c97d12"/><circle cx="12" cy="12" r="7.3" fill="none" stroke="#ffd98a" stroke-width=".9"/><path d="M8.2 9.2a5 5 0 0 1 5.2-2.4" stroke="#ffe7b3" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".8"/></svg>Capsules</label><input type="number" inputmode="numeric" data-b="caps" data-t="n"></div>
-  </div>
-  <div class="sec">
-    <div class="sh"><h2>S.P.E.C.I.A.L</h2><span>touche un attribut : D10</span></div>
-    <div class="th sp"><span>Attribut</span><span>Base</span><span>Bonus</span><span>Total</span></div>
-    <div id="spl"></div>
-  </div>
-  <div class="sec">
-    <div class="sh"><h2>Bonus et malus</h2></div>
-    <label>Bonus commun / spécifique</label><textarea data-b="bon"></textarea>
-    <label style="margin-top:8px">Malus commun / spécifique</label><textarea data-b="mal"></textarea>
-  </div>
-</section>
+<details class="sec" id="s-combat" open><summary class="sh"><h2>Combat</h2><span>Frapper = D100 + dégâts</span></summary>
+  <div class="chips diff"></div>
+  <div class="r2" style="margin-bottom:6px"><span class="mu">DT de la cible (−3 %/pt)</span><input type="number" inputmode="numeric" id="dtc" value="0"></div>
+  <div id="wl"></div>
+  <button id="addw" class="ed" style="width:100%;margin-top:4px">+ Arme</button>
+  <div class="tr race"><div class="nm" id="turbo">⚡ Turboréacteur<small>D12 · 2/combat · touche pour lancer</small></div><div class="mu">reste</div><input class="live" type="number" inputmode="numeric" data-b="turbo" data-t="n"></div>
+  <div class="tr race"><div class="nm" id="haine">☠ Haine Robco<small>D6 · produit Robco en vue</small></div><div></div><div></div></div>
+  <details class="sub"><summary class="mu">Tables turbo et Haine Robco</summary>
+    <div class="mu" style="margin-top:4px">D12 · 11-12 raté · 9-10 direction aléatoire, 3 dégâts · 7-8 direction au choix, 3 dégâts · 5-6 6 dégâts + renversé · 1-4 6 dégâts + passe son tour.<br>D6 : pair = tu te retiens (relance), impair = tu insultes.</div>
+  </details>
+</details>
 
-<!-- PAGE 2 : COMPÉTENCES -->
-<section class="tab" id="t2">
-  <div class="sec">
-    <div class="sh"><h2>Compétences</h2><span>points libres <b id="ptl" class="wa"></b> / <input id="ptt" type="number" inputmode="numeric" style="width:46px;padding:2px;display:inline-block"> · tags <b id="tgl" class="wa"></b>/3</span></div>
-    <div class="chips diff"></div>
-    <div class="th sk"><span>Tag</span><span>Compétence</span><span>Base</span><span>Points</span><span>Bonus</span><span>Total</span></div>
+<details class="sec" id="s-special" open><summary class="sh"><h2>S.P.E.C.I.A.L</h2><span>touche = D10</span></summary>
+  <div id="spp" class="tiles pl"></div>
+  <div class="ed"><div class="th sp"><span>Attribut</span><span>Base</span><span>Bonus</span><span>Total</span></div><div id="spl"></div></div>
+</details>
+
+<details class="sec" id="s-comp"><summary class="sh"><h2>Compétences</h2><span>touche = D100</span></summary>
+  <div id="skp" class="tiles2 pl"></div>
+  <div class="ed">
+    <div class="mu" style="margin-bottom:6px">Points libres <b id="ptl" class="wa"></b> / <input id="ptt" type="number" inputmode="numeric" style="width:52px;display:inline-block"> · tags restants <b id="tgl" class="wa"></b>/3</div>
+    <div class="th sk"><span>Tag</span><span>Compétence</span><span>Base</span><span>Pts</span><span>Bonus</span><span>Total</span></div>
     <div id="skl"></div>
-    <div class="mu" style="margin-top:6px">Total = 2 × attribut + ⌊CHN ÷ 2⌋ + 15 (tag) + points + bonus. D100 sous le total. 96-100 = échec critique.</div>
+    <div class="mu" style="margin-top:6px">Total = 2 × attribut + ⌊CHN ÷ 2⌋ + 15 (tag) + points + bonus. 96-100 = échec critique.</div>
   </div>
-  <div class="sec">
-    <div class="sh"><h2>Capacités de race</h2><span>dé · limite · restantes</span></div>
-    <div class="th race"><span>Capacité</span><span>Dé</span><span>Limite</span><span>Reste</span></div>
-    <div class="tr race"><div class="nm" id="turbo">Turboréacteur rechargeable<small>touche pour lancer · table ci-dessous</small></div><div class="bs">12</div><div class="bs">2/combat</div><input type="number" inputmode="numeric" data-b="turbo" data-t="n"></div>
-    <div class="tr race"><div class="nm" id="haine">Haine Robco<small>produit Robco en vue</small></div><div class="bs">6</div><div class="bs"></div><div></div></div>
-    <details style="margin-top:6px"><summary class="mu">Table du turboréacteur et Haine Robco</summary>
-      <div class="mu" style="margin-top:4px">D12 · 11-12 raté · 9-10 direction aléatoire, 3 dégâts · 7-8 direction au choix, 3 dégâts · 5-6 6 dégâts + renversé · 1-4 6 dégâts + passe son tour.<br>D6 Haine Robco : pair = tu te retiens (relance), impair = tu insultes.</div>
-    </details>
-  </div>
-</section>
+</details>
 
-<!-- PAGE 3 : PV / ÉTAT / APTITUDES -->
-<section class="tab" id="t3">
-  <div class="sec">
-    <div class="sh"><h2>Composition, XP et statut</h2></div>
-    <label>PV actuels</label>
-    <div class="pvr"><input class="big" type="number" inputmode="numeric" data-b="pv" data-t="n"><span class="mx">/ <b id="pvm"></b></span></div>
-    <div class="bar"><i id="pvbar"></i></div>
-    <div class="pvr"><button class="red" data-pv="-5">−5</button><button class="red" data-pv="-1">−1</button><button data-pv="1">+1</button><button data-pv="5">+5</button></div>
-    <div id="dy" class="wa" style="margin-top:6px"></div>
-    <div class="g3" style="margin-top:10px">
-      <div><label>PV max</label><div class="tot" id="pvm2" style="text-align:left"></div><div class="mu">7 × END + 2/niveau</div></div>
-      <div><label>Bonus PV</label><input type="number" inputmode="numeric" data-b="pvb" data-t="n"></div>
-      <div><label>Critique</label><div class="tot" id="crit" style="text-align:left"></div><div class="mu">CHN × 2 %</div></div>
-    </div>
-    <div class="g2"><div><label>Radiations reçues</label><input type="number" inputmode="numeric" data-b="rad" data-t="n"></div><div class="mu" style="align-self:end">1 rad = 1 PV max bloqué</div></div>
+<details class="sec" id="s-etat"><summary class="sh"><h2>État</h2><span id="etsum"></span></summary>
+  <div class="pvr"><input class="big live" type="number" inputmode="numeric" data-b="pv" data-t="n"><span class="mx">/ <b id="pvm"></b> PV</span></div>
+  <div class="bar"><i id="pvbar"></i></div>
+  <div id="dy" class="wa" style="margin:6px 0"></div>
+  <div class="g3">
+    <div><label>PV max</label><div class="tot" id="pvm2"></div></div>
+    <div><label>Bonus PV</label><input type="number" inputmode="numeric" data-b="pvb" data-t="n"></div>
+    <div><label>Critique</label><div class="tot" id="crit"></div></div>
   </div>
-  <div class="sec">
-    <div class="sh"><h2>Armure · DT</h2></div>
-    <label>Nom de l'armure</label><input data-b="armor.n" style="margin-bottom:8px">
-    <div class="g3"><div><label>DT armure</label><input type="number" inputmode="numeric" data-b="armor.dt" data-t="n"></div><div><label>DT tenue</label><input type="number" inputmode="numeric" data-b="armor.tenue" data-t="n"></div><div><label>DT totale</label><div class="tot" id="dtt" style="text-align:left"></div></div></div>
-    <div class="mu" id="red" style="margin:-2px 0 8px"></div>
-    <label>Bonus DT</label><input data-b="armor.bonus" style="margin-bottom:8px">
-    <label>Résistances (poison, radiations, bonus)</label><input data-b="res">
+  <div class="g3">
+    <div><label>Radiations</label><input class="live" type="number" inputmode="numeric" data-b="rad" data-t="n"></div>
+    <div><label>DT armure</label><input type="number" inputmode="numeric" data-b="armor.dt" data-t="n"></div>
+    <div><label>DT totale</label><div class="tot" id="dtt"></div></div>
   </div>
-  <div class="sec">
-    <label>Bonus temporaires et nombre de tours</label><textarea data-b="tmp"></textarea>
-    <label style="margin-top:8px">Addictions et malus</label><textarea data-b="add"></textarea>
-  </div>
-  <div class="sec">
-    <div class="sh"><h2>Aptitudes et points de SPECIAL</h2><span>une aptitude tous les 2 niveaux</span></div>
-    <div id="apl"></div>
-    <div class="mu">+1 SPECIAL aux niveaux 4, 8, 12, 16 et 20 (maximum 10 par attribut).</div>
-  </div>
-  <div class="sec">
-    <div class="sh"><h2>Sauvegarde</h2></div>
-    <div class="mu">Les données restent sur ce téléphone. Copie la sauvegarde de temps en temps.</div>
-    <div class="g2" style="margin-top:8px"><button id="exp">Copier la sauvegarde</button><button id="imp">Restaurer</button></div>
-    <textarea id="box" placeholder="Colle ici une sauvegarde puis « Restaurer »"></textarea>
-    <button id="reset" class="red" style="margin-top:8px;width:100%">Réinitialiser la fiche</button>
-  </div>
-</section>
+  <div class="mu" id="red" style="margin:-2px 0 8px"></div>
+  <div class="g2"><div><label>Armure</label><input data-b="armor.n"></div><div><label>DT tenue</label><input type="number" inputmode="numeric" data-b="armor.tenue" data-t="n"></div></div>
+  <label>Bonus DT</label><input data-b="armor.bonus" style="margin-bottom:8px">
+  <label>Résistances</label><input data-b="res" style="margin-bottom:8px">
+  <label>Bonus temporaires et tours</label><textarea class="live" data-b="tmp"></textarea>
+  <label style="margin-top:8px">Addictions et malus</label><textarea class="live" data-b="add"></textarea>
+  <details class="sub"><summary class="mu">Aptitudes (une tous les 2 niveaux)</summary><div id="apl" style="margin-top:6px"></div><div class="mu">+1 SPECIAL aux niveaux 4, 8, 12, 16 et 20 (max 10).</div></details>
+</details>
 
-<!-- PAGE 4 : ARMES + INVENTAIRE -->
-<section class="tab" id="t4">
-  <div class="sec">
-    <div class="sh"><h2>Armes</h2><span>touche « Frapper »</span></div>
-    <div class="chips diff"></div>
-    <div class="r2" style="margin-bottom:6px"><span class="mu">DT de la cible (−3 % de dégâts par point)</span><input type="number" inputmode="numeric" id="dtc" value="0"></div>
-    <div id="wl"></div>
-    <button id="addw" style="width:100%;margin-top:4px">+ Arme</button>
-  </div>
-  <div class="sec">
-    <div class="sh"><h2>Inventaire</h2></div>
-    <div id="il"></div>
-    <button id="addi" style="width:100%">+ Objet</button>
-  </div>
-</section>
+<details class="sec" id="s-sac"><summary class="sh"><h2>Sac</h2><span id="capsum"></span></summary>
+  <div class="r2" style="margin-bottom:8px"><label style="margin:0"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-right:4px"><circle cx="12" cy="12" r="10.6" fill="none" stroke="#ffe08a" stroke-width="2.2" stroke-dasharray="2.5 1.01"/><circle cx="12" cy="12" r="9.4" fill="#ffe08a"/><circle cx="12" cy="12" r="7.3" fill="#c97d12"/><circle cx="12" cy="12" r="7.3" fill="none" stroke="#ffd98a" stroke-width=".9"/><path d="M8.2 9.2a5 5 0 0 1 5.2-2.4" stroke="#ffe7b3" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".8"/></svg>Capsules</label><input class="live" type="number" inputmode="numeric" data-b="caps" data-t="n"></div>
+  <div id="ilp" class="pl"></div>
+  <div class="ed"><div id="il"></div><button id="addi" style="width:100%">+ Objet</button></div>
+</details>
+
+<details class="sec" id="s-id"><summary class="sh"><h2>Identité · sauvegarde</h2><span id="idsum"></span></summary>
+  <div class="g3"><div><label>Nom</label><input data-b="nom"></div><div><label>Prénom</label><input data-b="prenom"></div><div><label>Âge</label><input data-b="age"></div></div>
+  <div class="g2" style="grid-template-columns:1.7fr 1fr"><div><label>Race / type</label><input data-b="race"></div><div><label>Carrosserie</label><input data-b="caro"></div></div>
+  <div class="g3"><div><label>Niveau</label><input type="number" inputmode="numeric" data-b="lvl" data-t="n"></div><div><label>XP</label><input class="live" type="number" inputmode="numeric" data-b="xp" data-t="n"></div><div><label>Karma</label><input class="live" type="number" inputmode="numeric" data-b="karma" data-t="n"></div></div>
+  <label>Bonus commun / spécifique</label><textarea data-b="bon"></textarea>
+  <label style="margin-top:8px">Malus commun / spécifique</label><textarea data-b="mal"></textarea>
+  <div class="mu" style="margin-top:10px">Les données restent sur ce téléphone. Copie la sauvegarde de temps en temps.</div>
+  <div class="g2" style="margin-top:8px"><button id="exp">Copier la sauvegarde</button><button id="imp">Restaurer</button></div>
+  <textarea id="box" placeholder="Colle ici une sauvegarde puis « Restaurer »"></textarea>
+  <button id="reset" class="red" style="margin-top:8px;width:100%">Réinitialiser la fiche</button>
+</details>
+
+<div id="hist" hidden></div>
+<div id="bb"><div id="roll" aria-live="polite"><div id="rt">Touche un nom pour lancer le dé.</div></div><button id="dbtn">DÉS</button></div>
 
 <section class="tab" id="t5">
-  <div class="sec">
-    <div class="sh"><h2>Lancer libre</h2><span>choisis tes dés</span></div>
-    <div class="chips" id="fd"><button data-fs="4">D4</button><button data-fs="6">D6</button><button data-fs="8">D8</button><button data-fs="10">D10</button></div>
-    <div class="chips" id="fd2"><button data-fs="12">D12</button><button data-fs="20" class="on">D20</button><button data-fs="100">D100</button></div>
-    <div class="g2"><div><label>Nombre de dés</label><input type="number" inputmode="numeric" id="fn" value="1" min="1" max="6"></div><div><label>Modificateur</label><input type="number" inputmode="numeric" id="fm" value="0"></div></div>
-    <button id="fgo" class="strike" style="width:100%;flex:none">Lancer</button>
-    <button id="fsk" style="width:100%;margin-top:8px">Secouer pour lancer : désactivé</button>
-    <div class="mu" style="margin-top:6px">Secoue le téléphone, arrête-toi : le dé part. Actif uniquement sur cet onglet.</div>
-  </div>
+  <div class="sh"><h2>Lancer libre</h2><button id="t5x" style="min-height:34px;padding:2px 12px">✕</button></div>
+  <div class="chips" id="fd"><button data-fs="4">D4</button><button data-fs="6">D6</button><button data-fs="8">D8</button><button data-fs="10">D10</button></div>
+  <div class="chips" id="fd2"><button data-fs="12">D12</button><button data-fs="20" class="on">D20</button><button data-fs="100">D100</button></div>
+  <div class="g2"><div><label>Nombre de dés</label><input type="number" inputmode="numeric" id="fn" value="1" min="1" max="6"></div><div><label>Modificateur</label><input type="number" id="fm" value="0"></div></div>
+  <button id="fgo" class="strike" style="width:100%;flex:none">Lancer</button>
+  <button id="fsk" style="width:100%;margin-top:8px">Secouer pour lancer : désactivé</button>
+  <div class="mu" style="margin-top:6px">Secoue le téléphone puis arrête-toi : le dé part. Actif quand ce panneau est ouvert.</div>
 </section>
-
-<nav>
-  <button data-tab="t1" class="on">Identité</button>
-  <button data-tab="t2">Compétences</button>
-  <button data-tab="t3">État</button>
-  <button data-tab="t4">Sac</button>
-  <button data-tab="t5">Dés</button>
-</nav>
 
 <script>
 var ATT=[["FOR","Force","Armes de CaC"],["PER","Perception","Énergie · Crochetage · Explosif"],["END","Endurance","Mains nues · Lourdes · PV"],["CHA","Charisme","Discours · Troc"],["INT","Intelligence","Répar. · Soins · Sciences"],["AGI","Agilité","Légères · Jet · Discr. · Vol"],["CHN","Chance","Critique · +1 / 2 pts partout"]];
@@ -253,7 +268,11 @@ function $(i){return document.getElementById(i);}
 function d(n){return Math.floor(Math.random()*n)+1;}
 function num(v){var n=parseInt(v,10);return isNaN(n)?0:n;}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-function show(h){$("roll").innerHTML=h;}
+function show(h){$("rt").innerHTML=h;}
+var HI=[];try{HI=JSON.parse(localStorage.getItem("handy-hist")||"[]");}catch(e){}
+var PEND=null;
+function fin(h){PEND=null;show(h);var t=new Date();HI.unshift({t:("0"+t.getHours()).slice(-2)+":"+("0"+t.getMinutes()).slice(-2),h:h});HI=HI.slice(0,15);try{localStorage.setItem("handy-hist",JSON.stringify(HI));}catch(e){}if(!$("hist").hidden)drawH();}
+function drawH(){$("hist").innerHTML='<div class="sh"><h2>Derniers jets</h2><span>touche pour fermer</span></div>'+(HI.length?HI.map(function(x){return '<div class="hi"><time>'+x.t+'</time>'+x.h+'</div>';}).join(""):'<div class="mu">Aucun jet pour l\'instant.</div>');}
 function eff(k){return S.sp[k]+((S.spb&&S.spb[k])||0);}
 function pvMax(){return 7*eff("END")+2*(S.lvl-1)+S.pvb;}
 function crit(){return 2*eff("CHN");}
@@ -265,8 +284,8 @@ function dtTot(){return S.armor.dt+S.armor.tenue;}
 function merge(o){var n=clone(DEF);for(var k in o){if(o.hasOwnProperty(k))n[k]=o[k];}return n;}
 
 /* ---- sauvegarde ---- */
-function save(){try{localStorage.setItem("handy-sheet",JSON.stringify(S));$("sync").textContent="sauvegardé";}catch(e){$("sync").textContent="⚠ non sauvegardé";}}
-function load(){try{var s=localStorage.getItem("handy-sheet");if(s){var o=JSON.parse(s);S=(o.v||1)<DEF.v?clone(DEF):merge(o);}}catch(e){}}
+function save(){try{localStorage.setItem("handy-sheet",JSON.stringify(S));$("sync").textContent="✓ enregistré";}catch(e){$("sync").textContent="⚠ non sauvegardé";}}
+function load(){try{var s=localStorage.getItem("handy-sheet");if(s){var o=JSON.parse(s);S=merge(o);S.v=DEF.v;}}catch(e){}}
 
 /* ---- accès par chemin ---- */
 function getP(p){var o=S,k=p.split(".");for(var i=0;i<k.length;i++){if(o==null)return "";o=o[k[i]];}return o==null?"":o;}
@@ -292,21 +311,34 @@ function lists(){
   S.ws.forEach(function(w,i){
     var so="";SK.forEach(function(k){so+='<option'+(k[0]===w.sk?" selected":"")+'>'+k[0]+'</option>';});
     h+='<div class="wp"><div class="wtop"><div><b data-wname="'+i+'"></b><div class="mu" data-wsub="'+i+'"></div></div><button class="strike" data-strike="'+i+'">⚔ Frapper</button></div>'+
-    '<details><summary class="mu">Modifier</summary><div class="wrow"><input data-b="ws.'+i+'.n" placeholder="Arme"><select data-b="ws.'+i+'.sk">'+so+'</select></div>'+
+    '<details class="ed sub" open><summary class="mu">Modifier l\'arme</summary><div class="wrow"><input data-b="ws.'+i+'.n" placeholder="Arme"><select data-b="ws.'+i+'.sk">'+so+'</select></div>'+
     '<div class="wd"><span class="mu">Dégâts (min – max)</span><input type="number" inputmode="numeric" data-b="ws.'+i+'.a" data-t="n"><input type="number" inputmode="numeric" data-b="ws.'+i+'.c" data-t="n"></div>'+
     '<input data-b="ws.'+i+'.e" placeholder="Effet / munitions" style="margin-bottom:6px"><button data-delw="'+i+'" class="red" style="width:100%">Supprimer cette arme</button></details></div>';});
   $("wl").innerHTML=h;
   h="";
   S.items.forEach(function(it,i){h+='<div class="it"><input data-b="items.'+i+'.n" placeholder="Objet"><input type="number" inputmode="numeric" data-b="items.'+i+'.q" data-t="n"><button data-deli="'+i+'" class="red" style="padding:0">✕</button><input data-b="items.'+i+'.d" placeholder="Description"></div>';});
   $("il").innerHTML=h;
-  fill();calc();
+  fill();calc();applyMode();
 }
+function applyMode(){var ed=document.body.classList.contains("edit");
+  document.querySelectorAll("[data-b],#ptt").forEach(function(e){if(e.classList.contains("live"))return;if(e.tagName==="SELECT")e.disabled=!ed;else e.readOnly=!ed;});
+  $("lock").textContent=ed?"✓ Terminé":"✎ Modifier";}
 function fill(){
   document.querySelectorAll("[data-b]").forEach(function(e){
     if(document.activeElement===e)return;
     var v=getP(e.dataset.b);
     if(e.tagName==="SELECT"){e.value=v;}else{e.value=(e.dataset.t==="n"&&(v===""||v==null))?"":v;}
   });
+}
+function tiles(){
+  $("spp").innerHTML=ATT.map(function(a){return '<button class="tile" data-att="'+a[0]+'"><span>'+a[0]+'</span><b>'+eff(a[0])+'</b></button>';}).join("");
+  var ks=SK.slice().sort(function(x,y){return (S.tags[y[0]]?1:0)-(S.tags[x[0]]?1:0);});
+  $("skp").innerHTML=ks.map(function(k){return '<button class="tile2'+(S.tags[k[0]]?" tag":"")+'" data-sk="'+k[0]+'"><span>'+k[0]+'</span><b>'+total(k)+'</b></button>';}).join("");
+  $("ilp").innerHTML=S.items.length?S.items.map(function(it){return '<div class="ipl"><div>'+esc(it.n||"Objet")+(it.d?'<small>'+esc(it.d)+'</small>':'')+'</div><b>×'+(it.q||0)+'</b></div>';}).join(""):'<div class="mu">Sac vide. ✎ Modifier pour ajouter.</div>';
+  var m=pvMax();$("etsum").textContent="PV "+S.pv+"/"+m+" · DT "+dtTot()+(S.rad?" · rad "+S.rad:"");
+  $("capsum").textContent=S.caps+" capsules · "+S.items.length+" objets";
+  $("idsum").textContent=(S.nom||"")+" · niv. "+S.lvl;
+  $("hb").classList.toggle("crit",S.pv<=m*0.25);
 }
 function calc(){
   ATT.forEach(function(a){var e=document.querySelector('[data-spt="'+a[0]+'"]');if(e)e.textContent=eff(a[0]);});
@@ -320,9 +352,10 @@ function calc(){
   if(document.activeElement!==$("ptt"))$("ptt").value=20+S.extraPts;
   $("tgl").textContent=3-tg;
   var m=pvMax();$("pvm").textContent=m;$("pvm2").textContent=m;$("crit").textContent=crit()+" %";
-  var p=Math.max(0,Math.min(100,100*S.pv/m)),col=p<25?"var(--r)":p<50?"var(--a)":"#d9921f";$("pvbar").style.width=p+"%";$("pvbar").style.background=col;$("hbar").style.width=p+"%";$("hbar").style.background=col;$("hpn").textContent=S.pv;$("hpm").textContent=m;$("hdy").textContent=S.pv<=0?"MOURANT · "+S.dying+"/3 tours (voir État)":"";
+  var p=Math.max(0,Math.min(100,100*S.pv/m)),col=p<25?"var(--r)":p<50?"var(--a)":"#d9921f";$("pvbar").style.width=p+"%";$("pvbar").style.background=col;$("hbar").style.width=p+"%";$("hbar").style.background=col;$("hpn").textContent=S.pv;$("hpm").textContent=m;$("hdy").textContent=S.pv<=0?"MOURANT · "+S.dying+"/3 tours":"";
   $("dtt").textContent=dtTot();$("red").textContent="réduit les dégâts de "+Math.min(100,3*dtTot())+" %";
   $("dy").innerHTML=S.pv<=0?"<b class='ko'>MOURANT</b> · tours écoulés "+S.dying+"/3 <button data-dy='1' style='min-height:30px;padding:2px 10px'>+1</button> <button data-dy='-1' style='min-height:30px;padding:2px 10px'>−1</button>":"";
+  tiles();
   S.ws.forEach(function(w,i){var a=document.querySelector('[data-wname="'+i+'"]'),b=document.querySelector('[data-wsub="'+i+'"]');if(a)a.textContent=w.n||"Arme";if(b)b.textContent=w.sk+" "+total(skill(w.sk))+" · dégâts "+w.a+"–"+w.c+(w.e?" · "+w.e:"");});
 }
 
@@ -349,17 +382,17 @@ function setDie(box,sides,v){
 var rollT=null,D3=null;
 try{import("./dice3d.js").then(function(m){D3=m;}).catch(function(){});}catch(e){}
 function reveal(sides,val,html){var el=$("dice"),g=$("gn");sfxReveal(sides===100&&val>=96);g.textContent=val;g.className=(sides===100&&val>=96)?"bad":"";void g.offsetWidth;g.className+=" on";el.className="on res";
-  rollT=setTimeout(function(){el.className="";g.className="";$("gl").style.opacity="";show(html);},2000);}
+  rollT=setTimeout(function(){el.className="";g.className="";$("gl").style.opacity="";fin(html);},1600);}
 var RG=0;
 function busy(){return $("dice").className.indexOf("on")>=0;}
 function roll(sides,val,html,vals){
-  var box=$("dieBox"),el=$("dice"),g=++RG;
+  var box=$("dieBox"),el=$("dice"),g=++RG;PEND=html;
   function live(){return g===RG;}
   cupOff();
   clearTimeout(rollT);$("gn").className="";
   if(D3){try{D3.stop();D3.homeStop();}catch(e){}}
   $("cupw").style.display="none";
-  if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches){el.className="";show(html);return;}
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches){el.className="";fin(html);return;}
   function svg(){
     var n=0,tot=16;
     $("gl").style.display="none";$("cupw").style.display="none";box.style.display="flex";
@@ -368,7 +401,7 @@ function roll(sides,val,html,vals){
     (function step(){
       if(!live())return;
       n++;
-      if(n>=tot){box.className="die done";setDie(box,sides,val);rollT=setTimeout(function(){el.className="";show(html);},900);return;}
+      if(n>=tot){box.className="die done";setDie(box,sides,val);rollT=setTimeout(function(){el.className="";fin(html);},900);return;}
       setDie(box,sides,d(sides));
       rollT=setTimeout(step,55+n*9);
     })();
@@ -398,7 +431,7 @@ function rollSk(n){var sk=skill(n),t=total(sk)+diff,r=d(100);
   var res=r>=96?"<span class='ko'>ÉCHEC CRITIQUE</span>":r<=t?"<span class='ok'>RÉUSSI</span>":"<span class='ko'>RATÉ</span>";
   roll(100,r,"<b>"+n+"</b> D100 = <b>"+r+"</b> (sous "+t+(diff?", mod "+(diff>0?"+":"")+diff:"")+") → "+res);}
 function rollAtt(a){var m=diff>=20?2:diff<=-40?-4:diff<=-20?-2:0,t=Math.max(1,eff(a)+m),r=d(10);
-  roll(10,r,"<b>"+a+"</b> D10 = <b>"+r+"</b> (sous "+t+") → "+(r<=t?"<span class='ok'>RÉUSSI</span>":"<span class='ko'>RATÉ</span>"));}
+  roll(10,r,"<b>"+a+"</b> D10 = <b>"+r+"</b> (sous "+t+(m?", mod "+(m>0?"+":"")+m:"")+") → "+(r<=t?"<span class='ok'>RÉUSSI</span>":"<span class='ko'>RATÉ</span>"));}
 function strike(i){
   var w=S.ws[i],sk=skill(w.sk),t=total(sk)+diff,r=d(100),dt=num($("dtc").value);
   if(r>=96){roll(100,r,"<b>"+esc(w.n)+"</b> D100 = <b class='ko'>"+r+"</b> · <span class='ko'>ÉCHEC CRITIQUE</span>");return;}
@@ -417,6 +450,13 @@ document.addEventListener("input",function(e){
 });
 document.addEventListener("change",function(e){var t=e.target;if(t.tagName==="SELECT"&&t.dataset.b){setP(t.dataset.b,t.value);save();calc();}});
 document.addEventListener("click",function(e){
+  if(e.target.closest("#dice")){if(PEND&&!SHK.cup){var hh=PEND;RG++;clearTimeout(rollT);try{D3&&D3.stop();D3&&D3.homeStop();}catch(x){}$("cupw").style.display="none";$("gn").className="";$("dice").className="";fin(hh);}return;}
+  if(e.target.closest("#roll")){var hs=$("hist");hs.hidden=!hs.hidden;if(!hs.hidden)drawH();return;}
+  if(e.target.closest("#hist")){$("hist").hidden=true;return;}
+  if(e.target.closest("#lock")){document.body.classList.toggle("edit");applyMode();if(document.body.classList.contains("edit"))show("<span class='mu'>Mode modification : touche ✓ Terminé quand c'est fini.</span>");else show("<span class='mu'>Touche un nom pour lancer le dé.</span>");return;}
+  if(e.target.closest("#dbtn")){$("t5").classList.toggle("on");$("hist").hidden=true;if(!$("t5").classList.contains("on"))cupOff();return;}
+  if(e.target.closest("#t5x")){$("t5").classList.remove("on");cupOff();return;}
+  var go=e.target.closest("[data-go]");if(go){var s=$(go.dataset.go);s.open=true;s.scrollIntoView({behavior:"smooth",block:"start"});return;}
   var t=e.target.closest("[data-tab],[data-att],[data-sk],[data-tag],[data-pv],[data-dy],[data-strike],[data-delw],[data-deli],.diff button,#turbo,#haine,#addw,#addi,#exp,#imp,#reset");
   if(!t)return;
   if(t.dataset.tab){cupOff();document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on");});$(t.dataset.tab).classList.add("on");document.querySelectorAll("nav button").forEach(function(x){x.classList.toggle("on",x.dataset.tab===t.dataset.tab);});window.scrollTo(0,0);try{localStorage.setItem("handy-tab",t.dataset.tab);localStorage.setItem("handy-y","0");}catch(e){}return;}
@@ -525,9 +565,12 @@ $("fsk").addEventListener("click",function(){
 
 (function(){
   var tab=null,y=0,fr=null;
-  try{tab=localStorage.getItem("handy-tab");y=+localStorage.getItem("handy-y")||0;fr=JSON.parse(localStorage.getItem("handy-free")||"null");}catch(e){}
+  try{y=+localStorage.getItem("handy-y")||0;fr=JSON.parse(localStorage.getItem("handy-free")||"null");}catch(e){}
   if(fr){if(fr.s){var b=document.querySelector('[data-fs="'+fr.s+'"]');if(b)b.click();}if(fr.n)$("fn").value=fr.n;if(fr.m!=null)$("fm").value=fr.m;}
-  if(tab&&$(tab)){document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on");});$(tab).classList.add("on");document.querySelectorAll("nav button").forEach(function(x){x.classList.toggle("on",x.dataset.tab===tab);});}
+  var op=null;try{op=JSON.parse(localStorage.getItem("handy-open")||"null");}catch(e){}
+  document.querySelectorAll("details.sec").forEach(function(d){if(op&&op.hasOwnProperty(d.id))d.open=!!op[d.id];d.addEventListener("toggle",function(){var o={};document.querySelectorAll("details.sec").forEach(function(x){o[x.id]=x.open;});try{localStorage.setItem("handy-open",JSON.stringify(o));}catch(e){}});});
+  function pad(){document.body.style.paddingBottom=($("bb").offsetHeight+24)+"px";}pad();
+  try{new ResizeObserver(pad).observe($("bb"));}catch(e){setInterval(pad,1000);}
   setTimeout(function(){window.scrollTo(0,y);},60);
   var st=null;window.addEventListener("scroll",function(){clearTimeout(st);st=setTimeout(function(){try{localStorage.setItem("handy-y",String(window.scrollY));}catch(e){}},200);},{passive:true});
   function sf(){try{localStorage.setItem("handy-free",JSON.stringify({s:FS,n:$("fn").value,m:$("fm").value}));}catch(e){}}
